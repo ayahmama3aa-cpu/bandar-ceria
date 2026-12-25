@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Bandar Ceria v2 — Misi Kecil, Belajar Besar</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(180deg, #fef9ef 0%, #fff5e6 100%);
+    color: #3a3a3a; user-select: none; overflow-x: hidden;
+  }
+  #app {
+    min-height: 100vh; display: flex; flex-direction: column;
+    padding: 16px; max-width: 900px; margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+  .floating-mute {
+    position: fixed; top: 12px; right: 12px; z-index: 1000;
+    width: 50px; height: 50px; border-radius: 50%;
+    border: none; font-size: 1.5rem; cursor: pointer;
+    background: rgba(255,255,255,0.95); box-shadow: 0 3px 0 #ddd;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .floating-mute:active { transform: translateY(2px); box-shadow: 0 1px 0 #ddd; }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 8px; padding-right: 60px;
+  }
+  .stars { display: flex; gap: 6px; font-size: 28px; }
+  .star-empty { opacity: 0.25; }
+  .star-earned { animation: pop 0.5s ease; }
+  @keyframes pop {
+    0% { transform: scale(0.5) rotate(-20deg); }
+    60% { transform: scale(1.3) rotate(10deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+  .screen {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 12px 0;
+  }
+  h1 { font-size: 2rem; margin: 0 0 8px; color: #ff8c42; }
+  h2 { font-size: 1.5rem; margin: 0 0 12px; }
+  .owl {
+    font-size: 5rem; margin-bottom: 8px;
+    animation: bounce 1.4s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-12px) rotate(3deg); }
+  }
+  .dancing-row {
+    display: flex; gap: 12px; font-size: 2rem; margin-bottom: 10px;
+    justify-content: center;
+  }
+  .dancing-row span {
+    display: inline-block;
+    animation: dance 1.2s ease-in-out infinite;
+  }
+  .dancing-row span:nth-child(2) { animation-delay: 0.15s; }
+  .dancing-row span:nth-child(3) { animation-delay: 0.3s; }
+  .dancing-row span:nth-child(4) { animation-delay: 0.45s; }
+  .dancing-row span:nth-child(5) { animation-delay: 0.6s; }
+  @keyframes dance {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-10px) rotate(8deg); }
+  }
+  .btn {
+    border: none; border-radius: 20px; padding: 16px 28px;
+    font-size: 1.2rem; font-weight: 600; cursor: pointer;
+    background: #ffd3a5; color: #5a3e1b;
+    box-shadow: 0 4px 0 #e6b07a;
+    transition: transform 0.1s; margin: 6px;
+  }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #e6b07a; }
+  .btn-primary { background: #ff8c42; color: white; box-shadow: 0 4px 0 #d96a1f; }
+  .btn-primary:active { box-shadow: 0 1px 0 #d96a1f; }
+  .btn-big { font-size: 1.4rem; padding: 20px 36px; }
+  .btn-small { font-size: 0.95rem; padding: 10px 18px; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .menu-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; width: 100%; max-width: 600px; margin-top: 12px;
+  }
+  .tab {
+    border-radius: 24px; padding: 24px 12px;
+    font-size: 1.1rem; font-weight: 700;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    cursor: pointer; border: none;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.15);
+    transition: transform 0.1s;
+    min-height: 130px; justify-content: center;
+    color: #3a3a3a; position: relative;
+  }
+  .tab:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0,0,0,0.15); }
+  .tab .emoji {
+    font-size: 2.4rem;
+    animation: bounce 1.6s ease-in-out infinite;
+  }
+  .tab.done { opacity: 0.9; }
+  .tab.done::after {
+    content: "⭐"; font-size: 1.5rem; position: absolute;
+    top: 6px; right: 10px;
+    animation: pop 0.6s ease;
+  }
+  .tab .sparkle {
+    position: absolute; font-size: 1rem; opacity: 0.8;
+    animation: sparkle 1.8s ease-in-out infinite;
+  }
+  .tab .sparkle.s1 { top: 8px; left: 12px; }
+  .tab .sparkle.s2 { bottom: 10px; right: 14px; animation-delay: 0.6s; }
+  @keyframes sparkle {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+  .level-badge {
+    display: inline-block; padding: 6px 14px; border-radius: 20px;
+    font-size: 0.9rem; font-weight: 700; margin-bottom: 10px;
+    background: #ffe0b2; color: #a05a12;
+    box-shadow: 0 3px 0 #e6b07a;
+  }
+  .level-badge.l1 { background: #ffe0b2; color: #a05a12; }
+  .level-badge.l2 { background: #ffcc80; color: #8a4a08; }
+  .level-badge.l3 { background: #ffab40; color: #ffffff; box-shadow: 0 3px 0 #d96a1f; }
+  .q-progress { display: flex; gap: 8px; margin-bottom: 12px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: #ddd; }
+  .dot.active { background: #ff8c42; animation: pulse 1s infinite; }
+  .dot.done { background: #7bc67e; }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+  }
+  .prompt { font-size: 1.4rem; font-weight: 600; margin: 8px 0 16px; }
+  .options { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 500px; }
+  .option {
+    border: none; border-radius: 18px; padding: 18px 20px;
+    font-size: 1.2rem; font-weight: 600; cursor: pointer;
+    background: white; color: #3a3a3a;
+    box-shadow: 0 4px 0 #ddd;
+    display: flex; align-items: center; gap: 12px;
+    transition: transform 0.1s, background 0.2s;
+    text-align: left;
+  }
+  .option:active { transform: translateY(3px); box-shadow: 0 1px 0 #ddd; }
+  .option .emoji { font-size: 1.8rem; }
+  .option.correct {
+    background: #c8f0c8; box-shadow: 0 4px 0 #7bc67e;
+    animation: pop 0.5s ease;
+  }
+  .option.wrong { background: #ffd0d0; box-shadow: 0 4px 0 #e08080; }
+  .option:disabled { cursor: default; }
+  .feedback { font-size: 1.1rem; margin-top: 12px; min-height: 28px; font-weight: 600; }
+  .feedback.good { color: #2e8b2e; }
+  .feedback.bad { color: #c05050; }
+  .combo-msg {
+    font-size: 1rem; font-weight: 700; color: #ff6b00;
+    margin-top: 4px; min-height: 20px;
+    animation: pulseText 0.8s ease-in-out infinite;
+  }
+  @keyframes pulseText {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+  .actions { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .icon-btn {
+    border: none; border-radius: 50%; width: 52px; height: 52px;
+    font-size: 1.6rem; cursor: pointer;
+    background: #fff; box-shadow: 0 3px 0 #ddd;
+  }
+  .icon-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #ddd; }
+  .parent-guide {
+    background: #fff8ec; border-radius: 16px; padding: 16px;
+    font-size: 0.95rem; text-align: left; margin-top: 16px;
+    max-width: 500px; line-height: 1.6;
+  }
+  .parent-guide h3 { margin: 0 0 8px; font-size: 1.05rem; color: #ff8c42; }
+  .parent-guide ol { margin: 0; padding-left: 20px; }
+  .parent-guide li { margin-bottom: 4px; }
+
+  .confetti {
+    position: fixed; top: -20px; width: 12px; height: 12px;
+    border-radius: 3px; z-index: 9999; pointer-events: none;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+  }
+  .happy-banner {
+    font-size: 1.2rem; font-weight: 700; color: #ff8c42;
+    margin: 6px 0 14px;
+    animation: pulseText 1.2s ease-in-out infinite;
+  }
+
+  /* Score display */
+  .score-box {
+    background: linear-gradient(135deg, #fff8ec 0%, #ffe8cc 100%);
+    border-radius: 20px; padding: 14px 24px; margin: 8px 0 12px;
+    box-shadow: 0 4px 0 #e6b07a;
+    display: flex; align-items: center; gap: 12px;
+    flex-wrap: wrap; justify-content: center;
+  }
+  .score-box .big { font-size: 1.8rem; font-weight: 800; color: #ff8c42; }
+  .score-box .label { font-size: 0.9rem; color: #8a6a3a; font-weight: 600; }
+  .score-box .divider { width: 1px; height: 32px; background: #e6b07a; }
+  .score-box .mini { font-size: 1.1rem; font-weight: 700; color: #a05a12; }
+
+  /* Avatar / name picker */
+  .picker-grid {
+    display: grid; gap: 10px; width: 100%; max-width: 500px;
+    margin: 8px 0 12px;
+  }
+  .avatar-grid { grid-template-columns: repeat(3, 1fr); }
+  .name-grid { grid-template-columns: repeat(4, 1fr); }
+  .pick-item {
+    border: 3px solid transparent; border-radius: 16px;
+    padding: 12px 8px; cursor: pointer;
+    background: white; box-shadow: 0 3px 0 #ddd;
+    font-size: 1.1rem; font-weight: 600;
+    transition: all 0.15s; color: #3a3a3a;
+  }
+  .pick-item:active { transform: translateY(2px); box-shadow: 0 1px 0 #ddd; }
+  .pick-item.avatar { font-size: 2.4rem; padding: 14px; }
+  .pick-item.selected {
+    border-color: #ff8c42;
+    box-shadow: 0 3px 0 #ff8c42, 0 0 0 4px rgba(255,140,66,0.2);
+    transform: scale(1.05);
+  }
+  .section-label {
+    font-size: 1rem; font-weight: 700; color: #a05a12;
+    margin: 12px 0 4px; text-align: left; width: 100%; max-width: 500px;
+  }
+
+  /* Sticker collection */
+  .sticker-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 14px; width: 100%; max-width: 500px; margin: 12px 0;
+  }
+  .sticker-card {
+    border-radius: 18px; padding: 16px 8px;
+    background: white; box-shadow: 0 3px 0 #ddd;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .sticker-card .em { font-size: 2.4rem; }
+  .sticker-card.locked .em { opacity: 0.2; filter: grayscale(1); }
+  .sticker-card.locked .name { opacity: 0.4; }
+  .sticker-card .name { font-size: 0.85rem; font-weight: 600; color: #8a6a3a; }
+  .sticker-card .need { font-size: 0.75rem; color: #c0a080; }
+  .sticker-card.unlocked {
+    background: linear-gradient(135deg, #fff8ec 0%, #ffe8cc 100%);
+    animation: pop 0.5s ease;
+  }
+
+  /* Parent report */
+  .report-box {
+    background: white; border-radius: 18px; padding: 18px;
+    width: 100%; max-width: 500px; text-align: left;
+    box-shadow: 0 4px 0 #ddd; margin: 8px 0;
+  }
+  .report-row {
+    display: flex; justify-content: space-between;
+    padding: 8px 0; border-bottom: 1px dashed #eee;
+    font-size: 1rem;
+  }
+  .report-row:last-child { border-bottom: none; }
+  .report-row .k { color: #8a6a3a; font-weight: 600; }
+  .report-row .v { color: #3a3a3a; font-weight: 700; }
+
+  .hint-text {
+    font-size: 0.85rem; color: #a0a0a0; margin: 8px 0;
+  }
+
+  @media (max-width: 500px) {
+    h1 { font-size: 1.6rem; }
+    .prompt { font-size: 1.15rem; }
+    .option { font-size: 1.05rem; padding: 14px 16px; }
+    .tab { min-height: 110px; font-size: 1rem; }
+    .tab .emoji { font-size: 2rem; }
+    .owl { font-size: 4rem; }
+    .dancing-row { font-size: 1.6rem; }
+    .name-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ============ STORAGE ============ */
+const K = {
+  player: "bc_player",
+  highscore: "bc_highscore",
+  muted: "bc_muted",
+  cumulative: "bc_cumulative",
+  stickers: "bc_stickers"
+};
+function load(key, def) {
+  try { const v = localStorage.getItem(key); return v === null ? def : JSON.parse(v); }
+  catch(e) { return def; }
+}
+function save(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch(e) {}
+}
+
+/* ============ AUDIO ============ */
+let audioCtx = null;
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+
+function playApplause() {
+  if (state.muted) return;
+  try {
+    const ctx = getAudioCtx();
+    const now = ctx.currentTime;
+    const duration = 1.4;
+    for (let i = 0; i < 28; i++) {
+      const t = now + Math.random() * duration;
+      const bufferSize = Math.floor(ctx.sampleRate * 0.04);
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let j = 0; j < bufferSize; j++) {
+        data[j] = (Math.random() * 2 - 1) * Math.exp(-j / (bufferSize * 0.25));
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      const gain = ctx.createGain();
+      gain.gain.value = 0.25 + Math.random() * 0.15;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = 1200 + Math.random() * 800;
+      src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+      src.start(t);
+    }
+  } catch (e) {}
+}
+
+function playDing() {
+  if (state.muted) return;
+  try {
+    const ctx = getAudioCtx();
+    const now = ctx.currentTime;
+    [523.25, 659.25, 783.99].forEach((f, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine"; osc.frequency.value = f;
+      gain.gain.setValueAtTime(0.0001, now + i * 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.2, now + i * 0.08 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.5);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now + i * 0.08); osc.stop(now + i * 0.08 + 0.5);
+    });
+  } catch (e) {}
+}
+
+/* Background music */
+let musicTimer = null;
+let musicPlaying = false;
+const MELODY = [
+  {f: 523.25, d: 0.25}, {f: 659.25, d: 0.25}, {f: 783.99, d: 0.25}, {f: 659.25, d: 0.25},
+  {f: 523.25, d: 0.25}, {f: 587.33, d: 0.25}, {f: 659.25, d: 0.5},
+  {f: 523.25, d: 0.25}, {f: 659.25, d: 0.25}, {f: 783.99, d: 0.25}, {f: 880, d: 0.25},
+  {f: 783.99, d: 0.25}, {f: 659.25, d: 0.25}, {f: 523.25, d: 0.5},
+  {f: 587.33, d: 0.25}, {f: 659.25, d: 0.25}, {f: 783.99, d: 0.25}, {f: 659.25, d: 0.25},
+  {f: 523.25, d: 0.5}
+];
+let musicIdx = 0;
+function startMusic() {
+  if (state.muted || musicPlaying) return;
+  try {
+    const ctx = getAudioCtx();
+    musicPlaying = true;
+    function playNext() {
+      if (!musicPlaying || state.muted) return;
+      const note = MELODY[musicIdx % MELODY.length];
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = note.f;
+      const now = ctx.currentTime;
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.04, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + note.d - 0.02);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + note.d);
+      musicIdx++;
+      musicTimer = setTimeout(playNext, note.d * 1000);
+    }
+    playNext();
+  } catch (e) {}
+}
+function stopMusic() {
+  musicPlaying = false;
+  if (musicTimer) { clearTimeout(musicTimer); musicTimer = null; }
+}
+
+function launchConfetti(count) {
+  const colors = ['#ff8c42', '#ffd3a5', '#a8e6cf', '#a8d8ea', '#c8b6e2', '#ffb3ba', '#fff59d'];
+  const n = count || 40;
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + '%';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDelay = (Math.random() * 0.3) + 's';
+    c.style.animationDuration = (1.4 + Math.random() * 1.2) + 's';
+    c.style.width = (8 + Math.random() * 8) + 'px';
+    c.style.height = c.style.width;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3200);
+  }
+}
+
+/* ============ DATA ============ */
+const AVATARS = ["🦊", "🐼", "🐸", "🐰", "🦁", "🐯"];
+const NICKNAMES = ["Kiko", "Ali", "Siti", "Budi", "Mia", "Aiman", "Lily", "Adam"];
+
+const STICKERS = [
+  { at: 50,   emoji: "🌟", name: "Bintang Pertama" },
+  { at: 100,  emoji: "✨", name: "Kilauan" },
+  { at: 200,  emoji: "💫", name: "Berputar" },
+  { at: 300,  emoji: "🌈", name: "Pelangi" },
+  { at: 500,  emoji: "🎈", name: "Belon" },
+  { at: 700,  emoji: "🎉", name: "Parti" },
+  { at: 1000, emoji: "🏆", name: "Piala" },
+  { at: 1500, emoji: "👑", name: "Mahkota" },
+  { at: 2000, emoji: "💎", name: "Berlian" }
+];
+
+const SUBJECTS = {
+  sains: {
+    name: "Sains", tab: "Taman Sains", emoji: "🌿",
+    color: "#a8e6cf", shadow: "#7bc8a0",
+    intro: "Ini Taman Sains! Mari belajar tentang alam.",
+    questions: [
+      { level: 1, prompt: "Yang mana kita guna untuk melihat?",
+        options: [
+          { emoji: "👁️", label: "Mata", correct: true },
+          { emoji: "👂", label: "Telinga" },
+          { emoji: "👃", label: "Hidung" }
+        ], hint: "Kita guna apa untuk nampak gambar?" },
+      { level: 1, prompt: "Yang mana kita guna untuk mendengar?",
+        options: [
+          { emoji: "👂", label: "Telinga", correct: true },
+          { emoji: "👁️", label: "Mata" },
+          { emoji: "👃", label: "Hidung" }
+        ], hint: "Kita guna apa untuk dengar bunyi?" },
+      { level: 1, prompt: "Kucing suka makan apa?",
+        options: [
+          { emoji: "🐟", label: "Ikan", correct: true },
+          { emoji: "🥕", label: "Lobak" },
+          { emoji: "🍌", label: "Pisang" }
+        ], hint: "Kucing suka ikan." },
+      { level: 2, prompt: "Arnab suka makan apa?",
+        options: [
+          { emoji: "🥕", label: "Lobak", correct: true },
+          { emoji: "🐟", label: "Ikan" },
+          { emoji: "🍌", label: "Pisang" }
+        ], hint: "Arnab suka benda oren dan panjang." },
+      { level: 2, prompt: "Ikan tinggal di mana?",
+        options: [
+          { emoji: "💧", label: "Air", correct: true },
+          { emoji: "🔥", label: "Api" },
+          { emoji: "🪨", label: "Batu" }
+        ], hint: "Ikan perlukan air untuk hidup." },
+      { level: 2, prompt: "Hujan turun. Apa kita guna?",
+        options: [
+          { emoji: "☂️", label: "Payung", correct: true },
+          { emoji: "🕶️", label: "Cermin mata hitam" },
+          { emoji: "🧤", label: "Sarung tangan" }
+        ], hint: "Payung untuk lindungi diri dari hujan." },
+      { level: 3, prompt: "Kiko ada botol plastik. Apa perlu buat?",
+        options: [
+          { emoji: "♻️", label: "Buang dalam tong kitar semula", correct: true },
+          { emoji: "🗑️", label: "Buang dalam longkang" },
+          { emoji: "🔥", label: "Bakar" }
+        ], hint: "Mana tempat selamat untuk botol?" },
+      { level: 3, prompt: "Pokok perlukan apa untuk hidup?",
+        options: [
+          { emoji: "💧☀️", label: "Air dan matahari", correct: true },
+          { emoji: "🍬", label: "Gula-gula" },
+          { emoji: "📱", label: "Telefon" }
+        ], hint: "Pokok perlukan air dan cahaya matahari." }
+    ]
+  },
+  english: {
+    name: "English", tab: "Studio English", emoji: "🎤",
+    color: "#a8d8ea", shadow: "#7bb8d4",
+    intro: "Welcome to Studio English! Mari belajar English.",
+    questions: [
+      { level: 1, prompt: "Which one is cat?",
+        options: [
+          { emoji: "🐱", label: "Cat", correct: true },
+          { emoji: "🐶", label: "Dog" },
+          { emoji: "🐦", label: "Bird" }
+        ], hint: "Cat = kucing." },
+      { level: 1, prompt: "Which one is dog?",
+        options: [
+          { emoji: "🐶", label: "Dog", correct: true },
+          { emoji: "🐱", label: "Cat" },
+          { emoji: "🐦", label: "Bird" }
+        ], hint: "Dog = anjing." },
+      { level: 1, prompt: "Which one is bird?",
+        options: [
+          { emoji: "🐦", label: "Bird", correct: true },
+          { emoji: "🐱", label: "Cat" },
+          { emoji: "🐶", label: "Dog" }
+        ], hint: "Bird = burung." },
+      { level: 2, prompt: "Which one is apple?",
+        options: [
+          { emoji: "🍎", label: "Apple", correct: true },
+          { emoji: "🍌", label: "Banana" },
+          { emoji: "🍊", label: "Orange" }
+        ], hint: "Apple = epal." },
+      { level: 2, prompt: "Which one is banana?",
+        options: [
+          { emoji: "🍌", label: "Banana", correct: true },
+          { emoji: "🍎", label: "Apple" },
+          { emoji: "🍊", label: "Orange" }
+        ], hint: "Banana = pisang." },
+      { level: 2, prompt: "Which one is orange?",
+        options: [
+          { emoji: "🍊", label: "Orange", correct: true },
+          { emoji: "🍎", label: "Apple" },
+          { emoji: "🍌", label: "Banana" }
+        ], hint: "Orange = oren." },
+      { level: 3, prompt: "Bunny is hungry. What do you say?",
+        options: [
+          { emoji: "🍎", label: "I want apple.", correct: true },
+          { emoji: "🪑", label: "I want chair." },
+          { emoji: "🚪", label: "I want door." }
+        ], hint: "Apple is food. Try: I want apple." },
+      { level: 3, prompt: "What do you say in the morning?",
+        options: [
+          { emoji: "🌅", label: "Good morning", correct: true },
+          { emoji: "🌙", label: "Good night" },
+          { emoji: "👋", label: "Goodbye" }
+        ], hint: "Morning = pagi." }
+    ]
+  },
+  matematik: {
+    name: "Matematik", tab: "Kedai Matematik", emoji: "🧮",
+    color: "#ffd3a5", shadow: "#e6b07a",
+    intro: "Ini Kedai Matematik! Mari kira bersama.",
+    questions: [
+      { level: 1, prompt: "Mana bakul ada 3 epal?",
+        options: [
+          { emoji: "🍎🍎🍎", label: "Tiga", correct: true },
+          { emoji: "🍎🍎", label: "Dua" },
+          { emoji: "🍎🍎🍎🍎🍎", label: "Lima" }
+        ], hint: "Kira satu-satu: satu, dua, tiga." },
+      { level: 1, prompt: "Mana ada 5 bintang?",
+        options: [
+          { emoji: "⭐⭐⭐⭐⭐", label: "Lima", correct: true },
+          { emoji: "⭐⭐⭐", label: "Tiga" },
+          { emoji: "⭐⭐⭐⭐", label: "Empat" }
+        ], hint: "Kira satu-satu." },
+      { level: 1, prompt: "Bentuk mana bulat?",
+        options: [
+          { emoji: "⚪", label: "Bulat", correct: true },
+          { emoji: "⬛", label: "Segi empat" },
+          { emoji: "🔺", label: "Segi tiga" }
+        ], hint: "Bulat seperti bola." },
+      { level: 2, prompt: "4 + 2 = ?",
+        options: [
+          { emoji: "6️⃣", label: "6", correct: true },
+          { emoji: "5️⃣", label: "5" },
+          { emoji: "7️⃣", label: "7" }
+        ], hint: "Kira: 4, kemudian 5, 6." },
+      { level: 2, prompt: "7 − 3 = ?",
+        options: [
+          { emoji: "4️⃣", label: "4", correct: true },
+          { emoji: "3️⃣", label: "3" },
+          { emoji: "5️⃣", label: "5" }
+        ], hint: "Kira: 7, kemudian 6, 5, 4." },
+      { level: 2, prompt: "2, 4, 6, ... Apa seterusnya?",
+        options: [
+          { emoji: "8️⃣", label: "8", correct: true },
+          { emoji: "7️⃣", label: "7" },
+          { emoji: "9️⃣", label: "9" }
+        ], hint: "Tambah 2 setiap kali." },
+      { level: 3, prompt: "Epal RM 2. Kiko beli 1 epal. Berapa perlu bayar?",
+        options: [
+          { emoji: "💰", label: "RM 2", correct: true },
+          { emoji: "💰", label: "RM 1" },
+          { emoji: "💰", label: "RM 3" }
+        ], hint: "Lihat papan tanda: RM 2." },
+      { level: 3, prompt: "3 + 4 = ?",
+        options: [
+          { emoji: "7️⃣", label: "7", correct: true },
+          { emoji: "6️⃣", label: "6" },
+          { emoji: "8️⃣", label: "8" }
+        ], hint: "Kira: 3, kemudian 4, 5, 6, 7." }
+    ]
+  },
+  bm: {
+    name: "Bahasa Melayu", tab: "Perpustakaan Bahasa", emoji: "📚",
+    color: "#c8b6e2", shadow: "#a390c4",
+    intro: "Ini Perpustakaan Bahasa! Mari belajar perkataan.",
+    questions: [
+      { level: 1, prompt: "Bunyi apa dulu dalam 'buku'?",
+        options: [
+          { emoji: "B", label: "B", correct: true },
+          { emoji: "K", label: "K" },
+          { emoji: "M", label: "M" }
+        ], hint: "Sebut: b-u..." },
+      { level: 1, prompt: "Bunyi apa dulu dalam 'mama'?",
+        options: [
+          { emoji: "M", label: "M", correct: true },
+          { emoji: "B", label: "B" },
+          { emoji: "A", label: "A" }
+        ], hint: "Sebut: m-a..." },
+      { level: 1, prompt: "Huruf apa selepas A?",
+        options: [
+          { emoji: "B", label: "B", correct: true },
+          { emoji: "C", label: "C" },
+          { emoji: "D", label: "D" }
+        ], hint: "A, B, C..." },
+      { level: 2, prompt: "ba + ba = ?",
+        options: [
+          { emoji: "📖", label: "baba", correct: true },
+          { emoji: "📖", label: "buku" },
+          { emoji: "📖", label: "bola" }
+        ], hint: "Susun dari kiri ke kanan: ba, kemudian ba." },
+      { level: 2, prompt: "bu + ku = ?",
+        options: [
+          { emoji: "📖", label: "buku", correct: true },
+          { emoji: "📖", label: "baba" },
+          { emoji: "📖", label: "bola" }
+        ], hint: "Susun: bu, kemudian ku." },
+      { level: 2, prompt: "bo + la = ?",
+        options: [
+          { emoji: "📖", label: "bola", correct: true },
+          { emoji: "📖", label: "buku" },
+          { emoji: "📖", label: "baba" }
+        ], hint: "Susun: bo, kemudian la." },
+      { level: 3, prompt: "Ali ada kucing. Kucing suka apa?",
+        options: [
+          { emoji: "🥛", label: "Susu", correct: true },
+          { emoji: "🪵", label: "Kayu" },
+          { emoji: "🪨", label: "Batu" }
+        ], hint: "Ali beri kucing susu." },
+      { level: 3, prompt: "Siti ada buku. Siti suka apa?",
+        options: [
+          { emoji: "📖", label: "Membaca", correct: true },
+          { emoji: "😴", label: "Tidur" },
+          { emoji: "🎮", label: "Main game" }
+        ], hint: "Buku untuk membaca." }
+    ]
+  }
+};
+
+/* ============ STATE ============ */
+const state = {
+  screen: "welcome",
+  player: load(K.player, null),
+  highscore: load(K.highscore, 0),
+  muted: load(K.muted, false),
+  cumulative: load(K.cumulative, 0),
+  unlockedStickers: load(K.stickers, []),
+  score: 0,
+  combo: 0,
+  completed: new Set(),
+  subject: null,
+  questions: [],
+  qIndex: 0,
+  wrongCount: 0,
+  pickedIndex: -1,
+  answered: false,
+  feedback: "",
+  feedbackType: "",
+  comboMsg: "",
+  showParentGuide: false,
+  profileAvatar: null,
+  profileName: null,
+  sessionStats: { attempted: 0, correctFirst: 0, wrongFirst: 0, startTime: 0 }
+};
+
+const app = document.getElementById("app");
+
+/* ============ HELPERS ============ */
+function renderMuteBtn() {
+  return `<button class="floating-mute" onclick="toggleMute()" title="Bunyi">${state.muted ? "🔇" : "🔊"}</button>`;
+}
+
+function renderStars() {
+  const stars = Object.keys(SUBJECTS).map(k => {
+    const done = state.completed.has(k);
+    return `<span class="${done ? "star-earned" : "star-empty"}">⭐</span>`;
+  }).join("");
+  return `<div class="stars">${stars}</div>`;
+}
+
+function pickQuestions(subjectKey) {
+  const bank = SUBJECTS[subjectKey].questions;
+  const shuffled = [...bank].sort(() => Math.random() - 0.5);
+  const picked = shuffled.slice(0, 5);
+  picked.sort((a, b) => a.level - b.level);
+  return picked;
+}
+
+function addPoints(pts) {
+  state.score += pts;
+  state.cumulative += pts;
+  save(K.cumulative, state.cumulative);
+  if (state.score > state.highscore) {
+    state.highscore = state.score;
+    save(K.highscore, state.highscore);
+  }
+  checkStickers();
+}
+
+function checkStickers() {
+  let newOnes = [];
+  STICKERS.forEach((st, idx) => {
+    if (state.cumulative >= st.at && !state.unlockedStickers.includes(idx)) {
+      state.unlockedStickers.push(idx);
+      newOnes.push(st);
+    }
+  });
+  if (newOnes.length > 0) {
+    save(K.stickers, state.unlockedStickers);
+    setTimeout(() => {
+      launchConfetti(50);
+      playApplause();
+    }, 200);
+  }
+}
+
+/* ============ RENDER DISPATCH ============ */
+function render() {
+  const s = state.screen;
+  if (s === "welcome") renderWelcome();
+  else if (s === "profile") renderProfile();
+  else if (s === "menu") renderMenu();
+  else if (s === "question") renderQuestion();
+  else if (s === "end") renderEnd();
+  else if (s === "stickers") renderStickers();
+  else if (s === "report") renderReport();
+}
+
+/* ============ WELCOME ============ */
+function renderWelcome() {
+  const guide = state.showParentGuide ? `
+    <div class="parent-guide">
+      <h3>Panduan Ibu Bapa</h3>
+      <ol>
+        <li>Duduk bersama 1–2 minit pertama untuk tunjuk cara tekan tab.</li>
+        <li>Biarkan kanak-kanak cuba sendiri — game sudah ada arahan teks.</li>
+        <li>Jangan betulkan terus — biar game beri hint dahulu.</li>
+        <li>Tanya selepas habis: "Tadi belajar apa?"</li>
+        <li>Hadkan 10 minit dan ulang pada hari lain.</li>
+      </ol>
+      <p style="margin:8px 0 0;font-size:0.85rem;">Tiada internet • Tiada iklan • Tiada data peribadi</p>
+    </div>
+  ` : "";
+
+  const greeting = state.player
+    ? `<p style="font-size:1.2rem;font-weight:600;margin:8px 0;">
+         Hai, ${state.player.avatar} ${state.player.name}!
+       </p>`
+    : "";
+
+  app.innerHTML = `
+    ${renderMuteBtn()}
+    <div class="screen">
+      <div class="dancing-row">
+        <span>🎈</span><span>🌈</span><span>⭐</span><span>🎵</span><span>🎉</span>
+      </div>
+      <div class="owl">🦉</div>
+      <h1>Bandar Ceria</h1>
+      <p class="happy-banner">Misi Kecil, Belajar Besar!</p>
+      ${greeting}
+      <p style="font-size:1rem;max-width:420px;margin:0 auto 20px;">
+        Hai! Saya Pak Owl. Mari teroka 4 portal ilmu — Sains, English, Matematik, dan Bahasa Melayu!
+      </p>
+      <button class="btn btn-primary btn-big" onclick="startGame()">▶ Mula</button>
+      <button class="btn" onclick="toggleParentGuide()">📖 Panduan Ibu Bapa</button>
+      ${guide}
+    </div>
+  `;
+}
+
+/* ============ PROFILE ============ */
+function renderProfile() {
+  const avatars = AVATARS.map(a => `
+    <button class="pick-item avatar ${state.profileAvatar === a ? "selected" : ""}"
+      onclick="pickAvatar('${a}')">${a}</button>
+  `).join("");
+  const names = NICKNAMES.map(n => `
+    <button class="pick-item ${state.profileName === n ? "selected" : ""}"
+      onclick="pickName('${n}')">${n}</button>
+  `).join("");
+  const canStart = state.profileAvatar && state.profileName;
+
+  app.innerHTML = `
+    ${renderMuteBtn()}
+    <div class="screen">
+      <h1>Siapa Awak?</h1>
+      <p style="font-size:1rem;margin:0 0 8px;color:#888;">Pilih avatar dan nama panggilan</p>
+      <div class="section-label">1. Pilih avatar</div>
+      <div class="picker-grid avatar-grid">${avatars}</div>
+      <div class="section-label">2. Pilih nama</div>
+      <div class="picker-grid name-grid">${names}</div>
+      <button class="btn btn-primary btn-big" ${canStart ? "" : "disabled"}
+        onclick="confirmProfile()">Mula! ▶</button>
+    </div>
+  `;
+}
+function pickAvatar(a) { state.profileAvatar = a; render(); }
+function pickName(n) { state.profileName = n; render(); }
+function confirmProfile() {
+  if (!state.profileAvatar || !state.profileName) return;
+  state.player = { avatar: state.profileAvatar, name: state.profileName };
+  save(K.player, state.player);
+  startGame();
+}
+
+/* ============ MENU ============ */
+function renderMenu() {
+  const p = state.player;
+  const tabs = Object.keys(SUBJECTS).map(key => {
+    const s = SUBJECTS[key];
+    const done = state.completed.has(key);
+    return `
+      <button class="tab ${done ? "done" : ""}"
+        style="background:${s.color};box-shadow:0 5px 0 ${s.shadow}"
+        onclick="openSubject('${key}')">
+        <span class="sparkle s1">✨</span>
+        <span class="sparkle s2">✨</span>
+        <span class="emoji">${s.emoji}</span>
+        <span>${s.tab}</span>
+      </button>
+    `;
+  }).join("");
+
+  const happyMsg = state.completed.size === 0
+    ? "Tekan satu tab untuk mula belajar! 🎈"
+    : state.completed.size === 4
+      ? "Semua portal selesai! Awak hebat! 🎉"
+      : `Bagus! ${state.completed.size} portal selesai. Teruskan! 💪`;
+
+  app.innerHTML = `
+    ${renderMuteBtn()}
+    <div class="topbar">${renderStars()}</div>
+    <div class="screen">
+      <div class="dancing-row">
+        <span>🎈</span><span>🌈</span><span>🎵</span><span>⭐</span><span>🎉</span>
+      </div>
+      <h2>Hai, ${p.avatar} ${p.name}!</h2>
+      <p class="happy-banner">${happyMsg}</p>
+      <div class="score-box">
+        <div>
+          <div class="label">Mata</div>
+          <div class="big">${state.score}</div>
+        </div>
+        <div class="divider"></div>
+        <div>
+          <div class="label">Rekod Terbaik</div>
+          <div class="mini">🏆 ${state.highscore}</div>
+        </div>
+        <div class="divider"></div>
+        <div>
+          <div class="label">Stiker</div>
+          <div class="mini">${state.unlockedStickers.length}/${STICKERS.length}</div>
+        </div>
+      </div>
+      <div class="menu-grid">${tabs}</div>
+      <div class="actions">
+        <button class="btn btn-small" onclick="showStickers()">🎨 Stiker</button>
+        <button class="btn btn-small" onclick="showReport()">📊 Laporan</button>
+        ${state.completed.size > 0 ? `<button class="btn btn-primary" onclick="finishGame()">🏁 Tamat</button>` : ""}
+      </div>
+    </div>
+  `;
+}
+
+/* ============ QUESTION ============ */
+function renderQuestion() {
+  const s = SUBJECTS[state.subject];
+  const q = state.questions[state.qIndex];
+  const level = q.level || (state.qIndex + 1);
+  const levelLabel = level === 1 ? "Aras 1 — Kenal" : level === 2 ? "Aras 2 — Faham" : "Aras 3 — Guna";
+  const levelClass = "l" + level;
+
+  const dots = state.questions.map((_, i) => {
+    let cls = "dot";
+    if (i < state.qIndex) cls += " done";
+    else if (i === state.qIndex) cls += " active";
+    return `<span class="${cls}"></span>`;
+  }).join("");
+
+  const options = q.options.map((opt, i) => {
+    let cls = "option";
+    if (opt.correct && state.answered) cls += " correct";
+    if (state.pickedIndex === i && !opt.correct) cls += " wrong";
+    return `
+      <button class="${cls}" ${state.answered ? "disabled" : ""}
+        onclick="answer(${i})">
+        <span class="emoji">${opt.emoji}</span>
+        <span>${opt.label}</span>
+      </button>
+    `;
+  }).join("");
+
+  app.innerHTML = `
+    ${renderMuteBtn()}
+    <div class="topbar">
+      ${renderStars()}
+      <button class="icon-btn" onclick="backToMenu()" title="Menu">🏠</button>
+    </div>
+    <div class="screen">
+      <div class="q-progress">${dots}</div>
+      <div class="level-badge ${levelClass}">${levelLabel} ⭐</div>
+      <h2 style="color:${s.color}">${s.tab}</h2>
+      <div class="prompt">${q.prompt}</div>
+      <div class="options">${options}</div>
+      <div class="feedback ${state.feedbackType}">${state.feedback}</div>
+      <div class="combo-msg">${state.comboMsg}</div>
+      <div class="actions">
+        ${state.answered ? `<button class="btn btn-primary" onclick="nextQuestion()">Seterusnya ▶</button>` : ""}
+      </div>
+    </div>
+  `;
+}
+
+/* ============ END ============ */
+function renderEnd() {
+  const count = state.completed.size;
+  const total = Object.keys(SUBJECTS).length;
+  const allDone = count === total;
+  const msg = allDone
+    ? "Tahniah! Awak dapat 4 Bintang Ceria! 🎉"
+    : `Awak dapat ${count} Bintang Ceria. Bagus! ⭐`;
+
+  app.innerHTML = `
+    ${renderMuteBtn()}
+    <div class="screen">
+      <div class="dancing-row">
+        <span>🎉</span><span>⭐</span><span>🎈</span><span>🌟</span><span>🎊</span>
+      </div>
+      <div class="owl">🏆</div>
+      <h1>${allDone ? "Cemerlang!" : "Syabas!"}</h1>
+      <p class="happy-banner">${msg}</p>
+      <p style="font-size:1.2rem;margin:8px 0;">Mata sesi ini: <b>${state.score}</b></p>
+      <p style="font-size:1rem;margin:0 0 20px;">Jumlah mata keseluruhan: <b>${state.cumulative}</b></p>
+      <button class="btn btn-primary btn-big" onclick="restartGame()">🔄 Main Lagi</button>
+      <button class="btn" onclick="backToMenu()">🏠 Menu</button>
+    </div>
+  `;
+}
+
+/* ============ STICKERS ============ */
+function renderStickers() {
+  const cards = STICKERS.map((st, idx) => {
+    const unlocked = state.unlockedStickers.includes(idx);
+    return `
+      <div class="sticker-card ${unlocked ? "unlocked" : "locked"}">
+        <div class="em">${st.emoji}</div>
+        <div class="name">${st.name}</div>
+        <div class="need">${unlocked ? "✅ Dibuka" : st.at + " mata"}</div>
+      </div>
+    `;
+  }).join("");
+
+  app.innerHTML = `
+    ${renderMuteBtn()}
+    <div class="topbar">
+      <div></div>
+      <button class="icon-btn" onclick="backToMenu()" title="Menu">🏠</button>
+    </div>
+    <div class="screen">
+      <h1>Koleksi Stiker</h1>
+      <p style="margin:0 0 8px;color:#888;">Jumlah mata: <b>${state.cumulative}</b></p>
+      <div class="sticker-grid">${cards}</div>
+      <p class="hint-text">Kumpul mata untuk buka semua stiker! 🎁</p>
+    </div>
+  `;
+}
+
+/* ============ PARENT REPORT ============ */
+function renderReport() {
+  const st = state.sessionStats;
+  const elapsed = st.startTime ? Math.floor((Date.now() - st.startTime) / 1000) : 0;
+  const min = Math.floor(elapsed / 60);
+  const sec = elapsed % 60;
+
+  app.innerHTML = `
+    ${renderMuteBtn()}
+    <div class="topbar">
+      <div></div>
+      <button class="icon-btn" onclick="backToMenu()" title="Menu">🏠</button>
+    </div>
+    <div class="screen">
+      <h1>Laporan Ibu Bapa</h1>
+      <div class="report-box">
+        <div class="report-row"><span class="k">Nama</span><span class="v">${state.player.avatar} ${state.player.name}</span></div>
+        <div class="report-row"><span class="k">Soalan dicuba</span><span class="v">${st.attempted}</span></div>
+        <div class="report-row"><span class="k">Betul (cubaan pertama)</span><span class="v">${st.correctFirst}</span></div>
+        <div class="report-row"><span class="k">Salah (cubaan pertama)</span><span class="v">${st.wrongFirst}</span></div>
+        <div class="report-row"><span class="k">Masa bermain</span><span class="v">${min} min ${sec} saat</span></div>
+        <div class="report-row"><span class="k">Mata sesi ini</span><span class="v">${state.score}</span></div>
+        <div class="report-row"><span class="k">Rekod terbaik</span><span class="v">🏆 ${state.highscore}</span></div>
+        <div class="report-row"><span class="k">Jumlah mata keseluruhan</span><span class="v">${state.cumulative}</span></div>
+        <div class="report-row"><span class="k">Stiker dibuka</span><span class="v">${state.unlockedStickers.length}/${STICKERS.length}</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-small" onclick="resetProgress()">🗑️ Set Semula Progres</button>
+      </div>
+      <p class="hint-text">Data disimpan dalam tablet sahaja. Tiada dihantar ke internet.</p>
+    </div>
+  `;
+}
+
+/* ============ ACTIONS ============ */
+function toggleMute() {
+  state.muted = !state.muted;
+  save(K.muted, state.muted);
+  if (state.muted) stopMusic();
+  else if (state.screen === "menu" || state.screen === "question") startMusic();
+  render();
+}
+
+function startGame() {
+  if (!state.player) {
+    state.screen = "profile";
+    state.profileAvatar = null;
+    state.profileName = null;
+    render();
+    return;
+  }
+  state.screen = "menu";
+  if (!state.sessionStats.startTime) {
+    state.sessionStats.startTime = Date.now();
+  }
+  if (!state.muted) setTimeout(() => startMusic(), 200);
+  render();
+}
+
+function toggleParentGuide() {
+  state.showParentGuide = !state.showParentGuide;
+  render();
+}
+
+function openSubject(key) {
+  state.subject = key;
+  state.questions = pickQuestions(key);
+  state.qIndex = 0;
+  state.wrongCount = 0;
+  state.pickedIndex = -1;
+  state.answered = false;
+  state.feedback = "";
+  state.feedbackType = "";
+  state.comboMsg = "";
+  state.screen = "question";
+  render();
+}
+
+function answer(index) {
+  if (state.answered) return;
+  const s = SUBJECTS[state.subject];
+  const q = state.questions[state.qIndex];
+  const opt = q.options[index];
+  state.pickedIndex = index;
+  state.sessionStats.attempted++;
+
+  if (opt.correct) {
+    state.answered = true;
+    const base = q.level === 1 ? 10 : q.level === 2 ? 20 : 30;
+    let pts = base;
+    if (state.wrongCount > 0) {
+      pts = Math.floor(base / 2);
+    }
+    addPoints(pts);
+    if (state.wrongCount === 0) state.sessionStats.correctFirst++;
+    state.combo++;
+    let comboBonus = 0;
+    if (state.combo === 3) { comboBonus = 15; state.comboMsg = "🔥 Combo 3! Bonus +15"; }
+    else if (state.combo === 5) { comboBonus = 30; state.comboMsg = "🔥🔥 Combo 5! Bonus +30"; }
+    else if (state.combo === 7) { comboBonus = 50; state.comboMsg = "🔥🔥🔥 Combo 7! Bonus +50"; }
+    else { state.comboMsg = ""; }
+    if (comboBonus > 0) addPoints(comboBonus);
+
+    state.feedback = `Betul! +${pts} mata 👏` + (comboBonus ? ` +${comboBonus}` : "");
+    state.feedbackType = "good";
+    playApplause();
+    playDing();
+    launchConfetti(50);
+    render();
+  } else {
+    state.wrongCount++;
+    if (state.wrongCount === 1) state.sessionStats.wrongFirst++;
+    state.combo = 0;
+    state.comboMsg = "";
+    if (state.wrongCount >= 2) {
+      state.answered = true;
+      const correct = q.options.find(o => o.correct);
+      state.feedback = "Jawapan betul: " + correct.label + " 💡";
+      state.feedbackType = "bad";
+      render();
+    } else {
+      state.feedback = "Hampir! Cuba lagi. 💪";
+      state.feedbackType = "bad";
+      render();
+      setTimeout(() => {
+        if (!state.answered) { state.pickedIndex = -1; render(); }
+      }, 1200);
+    }
+  }
+}
+
+function nextQuestion() {
+  const s = SUBJECTS[state.subject];
+  state.qIndex++;
+  state.wrongCount = 0;
+  state.pickedIndex = -1;
+  state.answered = false;
+  state.feedback = "";
+  state.feedbackType = "";
+  state.comboMsg = "";
+
+  if (state.qIndex >= state.questions.length) {
+    state.completed.add(state.subject);
+    state.screen = "menu";
+    playApplause();
+    launchConfetti(80);
+    render();
+  } else {
+    render();
+  }
+}
+
+function backToMenu() {
+  state.screen = "menu";
+  state.subject = null;
+  state.qIndex = 0;
+  state.answered = false;
+  state.feedback = "";
+  state.feedbackType = "";
+  state.comboMsg = "";
+  state.pickedIndex = -1;
+  if (!state.muted) startMusic();
+  render();
+}
+
+function finishGame() {
+  state.screen = "end";
+  playApplause();
+  launchConfetti(100);
+  render();
+}
+
+function restartGame() {
+  state.completed = new Set();
+  state.score = 0;
+  state.combo = 0;
+  state.subject = null;
+  state.qIndex = 0;
+  state.answered = false;
+  state.feedback = "";
+  state.feedbackType = "";
+  state.comboMsg = "";
+  state.pickedIndex = -1;
+  state.sessionStats = { attempted: 0, correctFirst: 0, wrongFirst: 0, startTime: Date.now() };
+  state.screen = "menu";
+  if (!state.muted) startMusic();
+  render();
+}
+
+function showStickers() {
+  state.screen = "stickers";
+  render();
+}
+function showReport() {
+  state.screen = "report";
+  render();
+}
+function resetProgress() {
+  if (!confirm("Set semula semua progres? (Mata, stiker, rekod, nama)")) return;
+  state.cumulative = 0;
+  state.highscore = 0;
+  state.unlockedStickers = [];
+  state.player = null;
+  state.score = 0;
+  state.combo = 0;
+  state.completed = new Set();
+  state.sessionStats = { attempted: 0, correctFirst: 0, wrongFirst: 0, startTime: 0 };
+  save(K.cumulative, 0);
+  save(K.highscore, 0);
+  save(K.stickers, []);
+  save(K.player, null);
+  state.screen = "welcome";
+  render();
+}
+
+/* ============ INIT ============ */
+// Try to load voices (unused now, but harmless)
+if ("speechSynthesis" in window) {
+  speechSynthesis.getVoices();
+  speechSynthesis.onvoiceschanged = () => {};
+}
+
+render();
+</script>
+</body>
+</html>
