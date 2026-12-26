@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Bandar Ceria v4 — Misi Kecil, Belajar Besar</title>
+<title>Bandar Ceria v6 — Misi Kecil, Belajar Besar</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#fef9ef 0%,#fff5e6 100%);color:#3a3a3a;user-select:none;overflow-x:hidden}
@@ -36,10 +36,9 @@ h2{font-size:1.5rem;margin:0 0 12px}
 .map-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative;z-index:1}
 .building{position:relative;border:none;border-radius:20px;padding:20px 10px 14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:140px;justify-content:center;color:#3a3a3a;transition:transform .1s,box-shadow .3s;font-family:inherit}
 .building:active{transform:translateY(4px)}
-.building::before{content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:50% solid transparent;border-right:0 solid transparent;border-bottom:14px solid rgba(0,0,0,.15);border-left-width:45%;border-right-width:45%;border-left-color:transparent;border-right-color:transparent;border-bottom-color:rgba(0,0,0,.12);border-radius:2px}
 .building .b-emoji{font-size:2.6rem;filter:drop-shadow(0 2px 3px rgba(0,0,0,.15))}
 .building .b-name{font-size:1.05rem;font-weight:800;line-height:1.2}
-.building .b-sub{font-size:.8rem;font-weight:600;opacity:.75}
+.building .b-sub{font-size:.78rem;font-weight:600;opacity:.75}
 .building.done{box-shadow:0 5px 0 rgba(0,0,0,.15),0 0 26px rgba(255,200,80,.75),0 0 0 3px rgba(255,200,80,.5)}
 .building.done::after{content:"⭐";font-size:1.6rem;position:absolute;top:-10px;right:6px;animation:pop .6s ease}
 .building .sparkle{position:absolute;font-size:.9rem;opacity:.85;animation:sparkle 1.8s ease-in-out infinite;pointer-events:none}
@@ -51,17 +50,20 @@ h2{font-size:1.5rem;margin:0 0 12px}
 .final-card .f-emoji{font-size:1.8rem}
 .final-card:not(:disabled){animation:shimmerBtn 2s ease-in-out infinite}
 @keyframes shimmerBtn{0%,100%{box-shadow:0 5px 0 #cc8800,0 0 20px rgba(255,200,80,.5)}50%{box-shadow:0 5px 0 #cc8800,0 0 36px rgba(255,200,80,.9)}}
+.stage-badge{display:inline-block;padding:4px 12px;border-radius:14px;background:#e8f4ff;color:#2a6ea6;font-size:.8rem;font-weight:700;margin-bottom:6px}
+.daily-badge{display:inline-block;padding:6px 14px;border-radius:16px;background:linear-gradient(135deg,#ffecb3,#ffd699);color:#8a4a08;font-size:.9rem;font-weight:700;margin:4px 0 10px}
 .level-badge{display:inline-block;padding:6px 14px;border-radius:20px;font-size:.9rem;font-weight:700;margin-bottom:10px;box-shadow:0 3px 0 rgba(0,0,0,.1)}
 .level-badge.l1{background:#c8f0c8;color:#2e6e2e}
 .level-badge.l2{background:#ffcc80;color:#8a4a08}
 .level-badge.l3{background:#ff8c8c;color:#fff;box-shadow:0 3px 0 #cc6a6a}
-.q-progress{display:flex;gap:8px;margin-bottom:12px}
-.dot{width:14px;height:14px;border-radius:50%;background:#ddd;transition:background .3s}
+.q-progress{display:flex;gap:6px;margin-bottom:12px;justify-content:center;flex-wrap:wrap}
+.dot{width:11px;height:11px;border-radius:50%;background:#ddd;transition:background .3s}
 .dot.lvl1.active{background:#7bc67e;animation:pulse 1s infinite}
 .dot.lvl2.active{background:#ffab40;animation:pulse 1s infinite}
 .dot.lvl3.active{background:#ff6b6b;animation:pulse 1s infinite}
 .dot.lvl1.done{background:#7bc67e}.dot.lvl2.done{background:#ffab40}.dot.lvl3.done{background:#ff6b6b}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+.q-counter{font-size:.85rem;color:#888;font-weight:600;margin-bottom:6px}
 .prompt{font-size:1.4rem;font-weight:600;margin:8px 0 16px}
 .options{display:flex;flex-direction:column;gap:10px;width:100%;max-width:500px}
 .option{border:none;border-radius:18px;padding:18px 20px;font-size:1.2rem;font-weight:600;cursor:pointer;background:#fff;color:#3a3a3a;box-shadow:0 4px 0 #ddd;display:flex;align-items:center;gap:12px;transition:transform .1s,background .2s;text-align:left;font-family:inherit}
@@ -93,11 +95,11 @@ h2{font-size:1.5rem;margin:0 0 12px}
 .confetti{position:fixed;top:-20px;width:12px;height:12px;border-radius:3px;z-index:9999;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(105vh) rotate(720deg);opacity:0}}
 .happy-banner{font-size:1.2rem;font-weight:700;color:#ff8c42;margin:6px 0 14px;animation:pulseText 1.2s ease-in-out infinite}
-.score-box{background:linear-gradient(135deg,#fff8ec 0%,#ffe8cc 100%);border-radius:20px;padding:14px 24px;margin:8px 0 12px;box-shadow:0 4px 0 #e6b07a;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.score-box{background:linear-gradient(135deg,#fff8ec 0%,#ffe8cc 100%);border-radius:20px;padding:14px 20px;margin:8px 0 12px;box-shadow:0 4px 0 #e6b07a;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
 .score-box .big{font-size:1.8rem;font-weight:800;color:#ff8c42}
-.score-box .label{font-size:.9rem;color:#8a6a3a;font-weight:600}
+.score-box .label{font-size:.85rem;color:#8a6a3a;font-weight:600}
 .score-box .divider{width:1px;height:32px;background:#e6b07a}
-.score-box .mini{font-size:1.1rem;font-weight:700;color:#a05a12}
+.score-box .mini{font-size:1rem;font-weight:700;color:#a05a12}
 .picker-grid{display:grid;gap:10px;width:100%;max-width:500px;margin:8px 0 12px}
 .avatar-grid{grid-template-columns:repeat(3,1fr)}
 .name-grid{grid-template-columns:repeat(4,1fr)}
@@ -121,8 +123,15 @@ h2{font-size:1.5rem;margin:0 0 12px}
 .report-row:last-child{border-bottom:none}
 .report-row .k{color:#8a6a3a;font-weight:600}.report-row .v{color:#3a3a3a;font-weight:700}
 .hint-text{font-size:.85rem;color:#a0a0a0;margin:8px 0}
-.level-up-toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#fff;border-radius:20px;padding:12px 24px;font-size:1.2rem;font-weight:800;color:#ff8c42;box-shadow:0 6px 20px rgba(255,140,66,.4);z-index:999;animation:pop .5s ease,fadeOut 2.2s forwards;pointer-events:none}
+.level-up-toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#fff;border-radius:20px;padding:12px 24px;font-size:1.1rem;font-weight:800;color:#ff8c42;box-shadow:0 6px 20px rgba(255,140,66,.4);z-index:999;animation:pop .5s ease,fadeOut 2.4s forwards;pointer-events:none;max-width:90vw;text-align:center}
 @keyframes fadeOut{0%,70%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-20px)}}
+.modal-overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-box{background:#fff;border-radius:24px;padding:28px 24px;max-width:380px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25);animation:pop .4s ease}
+.modal-box .modal-emoji{font-size:3.5rem;margin-bottom:4px}
+.modal-box h2{margin:8px 0 12px;color:#ff8c42;font-size:1.6rem}
+.modal-box p{margin:12px 0 20px;color:#555;font-size:1.05rem;line-height:1.5}
+.tomorrow-emoji{font-size:5rem;margin-bottom:12px;animation:bounce 1.4s ease-in-out infinite}
 @media (max-width:500px){
 h1{font-size:1.6rem}.prompt{font-size:1.15rem}
 .option{font-size:1.05rem;padding:14px 16px}
@@ -139,20 +148,66 @@ h1{font-size:1.6rem}.prompt{font-size:1.15rem}
 <div id="app"></div>
 <script>
 /* ============ STORAGE ============ */
-const K={player:"bc_player",highscore:"bc_highscore",muted:"bc_muted",cumulative:"bc_cumulative",stickers:"bc_stickers",juara:"bc_juara"};
+const K={player:"bc_player",highscore:"bc_highscore",muted:"bc_muted",cumulative:"bc_cumulative",stickers:"bc_stickers",juara:"bc_juara",stages:"bc_stages",daily:"bc_daily"};
 function load(key,def){try{const v=localStorage.getItem(key);return v===null?def:JSON.parse(v)}catch(e){return def}}
 function save(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){}}
 
 /* ============ AUDIO ============ */
 let audioCtx=null;
 function getAudioCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();return audioCtx}
-function playApplause(){if(state.muted)return;try{const ctx=getAudioCtx();const now=ctx.currentTime;const duration=1.4;for(let i=0;i<28;i++){const t=now+Math.random()*duration;const bufferSize=Math.floor(ctx.sampleRate*0.04);const buffer=ctx.createBuffer(1,bufferSize,ctx.sampleRate);const data=buffer.getChannelData(0);for(let j=0;j<bufferSize;j++)data[j]=(Math.random()*2-1)*Math.exp(-j/(bufferSize*0.25));const src=ctx.createBufferSource();src.buffer=buffer;const gain=ctx.createGain();gain.gain.value=0.25+Math.random()*0.15;const filter=ctx.createBiquadFilter();filter.type="bandpass";filter.frequency.value=1200+Math.random()*800;src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start(t)}}catch(e){}}
-function playDing(){if(state.muted)return;try{const ctx=getAudioCtx();const now=ctx.currentTime;[523.25,659.25,783.99].forEach((f,i)=>{const osc=ctx.createOscillator();const gain=ctx.createGain();osc.type="sine";osc.frequency.value=f;gain.gain.setValueAtTime(0.0001,now+i*0.08);gain.gain.exponentialRampToValueAtTime(0.2,now+i*0.08+0.02);gain.gain.exponentialRampToValueAtTime(0.0001,now+i*0.08+0.5);osc.connect(gain);gain.connect(ctx.destination);osc.start(now+i*0.08);osc.stop(now+i*0.08+0.5)})}catch(e){}}
-let musicTimer=null,musicPlaying=false,musicIdx=0;
-const MELODY=[{f:523.25,d:0.25},{f:659.25,d:0.25},{f:783.99,d:0.25},{f:659.25,d:0.25},{f:523.25,d:0.25},{f:587.33,d:0.25},{f:659.25,d:0.5},{f:523.25,d:0.25},{f:659.25,d:0.25},{f:783.99,d:0.25},{f:880,d:0.25},{f:783.99,d:0.25},{f:659.25,d:0.25},{f:523.25,d:0.5},{f:587.33,d:0.25},{f:659.25,d:0.25},{f:783.99,d:0.25},{f:659.25,d:0.25},{f:523.25,d:0.5}];
-function startMusic(){if(state.muted||musicPlaying)return;try{const ctx=getAudioCtx();musicPlaying=true;function playNext(){if(!musicPlaying||state.muted)return;const note=MELODY[musicIdx%MELODY.length];const osc=ctx.createOscillator();const gain=ctx.createGain();osc.type="triangle";osc.frequency.value=note.f;const now=ctx.currentTime;gain.gain.setValueAtTime(0.0001,now);gain.gain.exponentialRampToValueAtTime(0.04,now+0.02);gain.gain.exponentialRampToValueAtTime(0.0001,now+note.d-0.02);osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+note.d);musicIdx++;musicTimer=setTimeout(playNext,note.d*1000)}playNext()}catch(e){}}
+function noiseBuffer(ctx,secs,decay){const size=Math.max(1,Math.floor(ctx.sampleRate*secs));const buf=ctx.createBuffer(1,size,ctx.sampleRate);const d=buf.getChannelData(0);for(let j=0;j<size;j++)d[j]=(Math.random()*2-1)*Math.exp(-j/(size*decay));return buf}
+function clapAt(ctx,t,opt){const o=Object.assign({freqMin:1200,freqMax:2200,gain:0.25,len:0.04,decay:0.25},opt||{});const src=ctx.createBufferSource();src.buffer=noiseBuffer(ctx,o.len,o.decay);const g=ctx.createGain();g.gain.value=o.gain;const f=ctx.createBiquadFilter();f.type="bandpass";f.frequency.value=o.freqMin+Math.random()*(o.freqMax-o.freqMin);f.Q.value=0.9;src.connect(f);f.connect(g);g.connect(ctx.destination);src.start(t)}
+function applauseQuick(){try{const ctx=getAudioCtx();const now=ctx.currentTime;const dur=1.3;for(let i=0;i<26;i++)clapAt(ctx,now+Math.random()*dur,{freqMin:1200,freqMax:2200,gain:0.2+Math.random()*0.15})}catch(e){}}
+function applauseBig(){try{const ctx=getAudioCtx();const now=ctx.currentTime;const dur=1.7;for(let i=0;i<14;i++)clapAt(ctx,now+Math.random()*dur,{freqMin:650,freqMax:1100,gain:0.3+Math.random()*0.2,len:0.055,decay:0.35});for(let i=0;i<4;i++){const t=now+0.1+i*0.4;const o=ctx.createOscillator();const g=ctx.createGain();o.type="sine";o.frequency.value=120;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.15,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+0.18);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.2)}}catch(e){}}
+function applauseCheer(){try{const ctx=getAudioCtx();const now=ctx.currentTime;for(let i=0;i<18;i++)clapAt(ctx,now+Math.random()*1.2,{freqMin:1000,freqMax:1800,gain:0.18+Math.random()*0.12,len:0.035,decay:0.3});const o=ctx.createOscillator();const g=ctx.createGain();o.type="sine";o.frequency.setValueAtTime(380,now+0.1);o.frequency.exponentialRampToValueAtTime(950,now+0.7);g.gain.setValueAtTime(0.0001,now+0.1);g.gain.exponentialRampToValueAtTime(0.12,now+0.25);g.gain.exponentialRampToValueAtTime(0.0001,now+0.85);o.connect(g);g.connect(ctx.destination);o.start(now+0.1);o.stop(now+0.9);[1318.51,1567.98,2093].forEach((f,i)=>{const t=now+0.8+i*0.07;const oo=ctx.createOscillator();const gg=ctx.createGain();oo.type="sine";oo.frequency.value=f;gg.gain.setValueAtTime(0.0001,t);gg.gain.exponentialRampToValueAtTime(0.12,t+0.01);gg.gain.exponentialRampToValueAtTime(0.0001,t+0.3);oo.connect(gg);gg.connect(ctx.destination);oo.start(t);oo.stop(t+0.32)})}catch(e){}}
+function applauseDrumRoll(){try{const ctx=getAudioCtx();const now=ctx.currentTime;for(let i=0;i<34;i++)clapAt(ctx,now+i*0.026,{freqMin:450,freqMax:900,gain:0.1+Math.random()*0.08,len:0.02,decay:0.5});for(let i=0;i<3;i++)clapAt(ctx,now+0.95+i*0.09,{freqMin:900,freqMax:1500,gain:0.3,len:0.05,decay:0.3})}catch(e){}}
+function applauseSparkle(){try{const ctx=getAudioCtx();const now=ctx.currentTime;[1046.5,1318.51,1567.98,2093].forEach((f,i)=>{const t=now+i*0.09;const o=ctx.createOscillator();const g=ctx.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.14,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+0.35);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.37)});for(let i=0;i<12;i++)clapAt(ctx,now+Math.random()*1.0,{freqMin:1400,freqMax:2400,gain:0.12+Math.random()*0.08,len:0.03,decay:0.3})}catch(e){}}
+const APPLAUSE_STYLES=[applauseQuick,applauseBig,applauseCheer,applauseDrumRoll,applauseSparkle];
+let lastApplause=-1;
+function playApplause(){if(state.muted)return;let idx=Math.floor(Math.random()*APPLAUSE_STYLES.length);if(idx===lastApplause)idx=(idx+1)%APPLAUSE_STYLES.length;lastApplause=idx;try{APPLAUSE_STYLES[idx]()}catch(e){}}
+function playBigApplause(){if(state.muted)return;applauseBig();setTimeout(()=>{if(!state.muted)applauseCheer()},320);setTimeout(()=>{if(!state.muted)applauseSparkle()},820)}
+
+const DING_SEQ=[[523.25,659.25,783.99,1046.5],[587.33,739.99,880,1174.66],[659.25,830.61,987.77,1318.51],[523.25,783.99,1046.5,1318.51],[698.46,880,1046.5,1396.91]];
+function playDing(){if(state.muted)return;try{const ctx=getAudioCtx();const now=ctx.currentTime;const seq=DING_SEQ[Math.floor(Math.random()*DING_SEQ.length)];seq.forEach((f,i)=>{const t=now+i*0.07;const o=ctx.createOscillator();const g=ctx.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.16,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.45);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.47)})}catch(e){}}
+
+const C5=523.25,D5=587.33,E5=659.25,F5=698.46,G5=783.99,A5=880,B5=987.77,C6=1046.5,D6=1174.66,E6=1318.51,F6=1396.91,G6=1567.98;
+function n(f,d){return {f:f,d:d}}
+const MENU_MELODY=[n(C5,.18),n(E5,.18),n(G5,.18),n(C6,.36),n(G5,.18),n(E5,.18),n(D5,.18),n(F5,.18),n(A5,.18),n(D6,.36),n(A5,.18),n(F5,.18),n(E5,.18),n(G5,.18),n(B5,.18),n(E6,.36),n(B5,.18),n(G5,.18),n(F5,.18),n(A5,.18),n(C6,.18),n(E6,.36)];
+let musicTimer=null,musicPlaying=false,musicIdx=0,musicBeat=0;
+function startMusic(){
+  if(state.muted||musicPlaying)return;
+  try{
+    const ctx=getAudioCtx();
+    musicPlaying=true;musicIdx=0;musicBeat=0;
+    function playNext(){
+      if(!musicPlaying||state.muted)return;
+      const note=MENU_MELODY[musicIdx%MENU_MELODY.length];
+      const osc=ctx.createOscillator();const g=ctx.createGain();
+      osc.type="triangle";osc.frequency.value=note.f;
+      const now=ctx.currentTime;
+      g.gain.setValueAtTime(0.0001,now);
+      g.gain.exponentialRampToValueAtTime(0.05,now+0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001,now+note.d-0.02);
+      osc.connect(g);g.connect(ctx.destination);
+      osc.start(now);osc.stop(now+note.d);
+      if(musicBeat%4===0){
+        const b=ctx.createOscillator();const bg=ctx.createGain();
+        b.type="sine";b.frequency.value=150;
+        bg.gain.setValueAtTime(0.0001,now);
+        bg.gain.exponentialRampToValueAtTime(0.04,now+0.01);
+        bg.gain.exponentialRampToValueAtTime(0.0001,now+0.12);
+        b.connect(bg);bg.connect(ctx.destination);
+        b.start(now);b.stop(now+0.13);
+      }
+      musicIdx++;musicBeat++;
+      musicTimer=setTimeout(playNext,note.d*1000);
+    }
+    playNext();
+  }catch(e){}
+}
 function stopMusic(){musicPlaying=false;if(musicTimer){clearTimeout(musicTimer);musicTimer=null}}
-function launchConfetti(count){const colors=['#ff8c42','#ffd3a5','#a8e6cf','#a8d8ea','#c8b6e2','#ffb3ba','#fff59d','#ffd700'];const n=count||40;for(let i=0;i<n;i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'%';c.style.background=colors[Math.floor(Math.random()*colors.length)];c.style.animationDelay=(Math.random()*0.3)+'s';c.style.animationDuration=(1.4+Math.random()*1.2)+'s';c.style.width=(8+Math.random()*8)+'px';c.style.height=c.style.width;document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}}
+
+function launchConfetti(count){const colors=['#ff8c42','#ffd3a5','#a8e6cf','#a8d8ea','#c8b6e2','#ffb3ba','#fff59d','#ffd700'];const n2=count||40;for(let i=0;i<n2;i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'%';c.style.background=colors[Math.floor(Math.random()*colors.length)];c.style.animationDelay=(Math.random()*0.3)+'s';c.style.animationDuration=(1.4+Math.random()*1.2)+'s';c.style.width=(8+Math.random()*8)+'px';c.style.height=c.style.width;document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}}
 
 /* ============ DATA ============ */
 const AVATARS=["🦊","🐼","🐸","🐰","🦁","🐯"];
@@ -165,6 +220,10 @@ const STICKERS=[
   {at:2000,emoji:"💎",name:"Berlian"}
 ];
 const MINI_POOL=["🐱","🐶","🐰","🐸","🦊","🐼","🍎","🍌","🚗","🚀","🌻","⭐","📖","✏️","🎈"];
+const STAGE_PLANS=[
+  {1:3,2:4,3:3},{1:3,2:3,3:4},{1:2,2:4,3:4},{1:2,2:3,3:5},{1:1,2:4,3:5},
+  {1:1,2:3,3:6},{1:1,2:2,3:7},{1:0,2:3,3:7},{1:0,2:2,3:8},{1:0,2:0,3:10}
+];
 
 const SUBJECTS={
   sains:{name:"Sains",tab:"Taman Sains",emoji:"🌿",color:"#a8e6cf",shadow:"#7bc8a0",
@@ -174,16 +233,21 @@ const SUBJECTS={
       [1,"Yang mana kita guna untuk menghidu?",[["👃","Hidung",1],["👂","Telinga"],["👁️","Mata"]],"Kita guna apa untuk bau bunga?"],
       [1,"Kucing suka makan apa?",[["🐟","Ikan",1],["🥕","Lobak"],["🍌","Pisang"]],"Kucing suka ikan."],
       [1,"Matahari terbit bila?",[["🌅","Pagi",1],["🌙","Malam"],["🌧️","Hujan"]],"Matahari terbit pagi-pagi."],
+      [1,"Yang mana kita guna untuk rasa?",[["👅","Lidah",1],["✋","Tangan"],["🦶","Kaki"]],"Lidah untuk rasa."],
       [2,"Arnab suka makan apa?",[["🥕","Lobak",1],["🐟","Ikan"],["🍌","Pisang"]],"Arnab suka benda oren dan panjang."],
       [2,"Ikan tinggal di mana?",[["💧","Air",1],["🔥","Api"],["🪨","Batu"]],"Ikan perlukan air untuk hidup."],
       [2,"Hujan turun. Apa kita guna?",[["☂️","Payung",1],["🕶️","Cermin mata hitam"],["🧤","Sarung tangan"]],"Payung untuk lindungi diri dari hujan."],
       [2,"Haiwan mana ada sayap?",[["🐦","Burung",1],["🐟","Ikan"],["🐢","Penyu"]],"Haiwan yang boleh terbang ada sayap."],
       [2,"Pokok perlukan apa untuk hidup?",[["💧☀️","Air dan matahari",1],["🍬","Gula-gula"],["📱","Telefon"]],"Pokok perlukan air dan cahaya matahari."],
+      [2,"Bulan nampak bila?",[["🌙","Malam",1],["🌅","Pagi"],["☀️","Tengah hari"]],"Bulan nampak malam."],
+      [2,"Semut tinggal di mana?",[["🏠","Sarang",1],["🌊","Laut"],["☁️","Langit"]],"Semut tinggal dalam sarang."],
       [3,"Kiko ada botol plastik. Apa perlu buat?",[["♻️","Buang dalam tong kitar semula",1],["🗑️","Buang dalam longkang"],["🔥","Bakar"]],"Mana tempat selamat untuk botol?"],
       [3,"Sebelum makan, kita perlu apa?",[["🧼","Basuh tangan",1],["🎮","Main game"],["😴","Tidur"]],"Kebersihan sebelum makan."],
       [3,"Kucing sedang tidur. Kita patut?",[["🤫","Jangan ganggu",1],["📢","Jerit kuat"],["🎉","Kejutkan"]],"Hormati haiwan yang tidur."],
       [3,"Kertas lama. Apa boleh buat?",[["🎨","Buat kraf atau gambar",1],["🔥","Bakar"],["🗑️","Buang merata"]],"Kertas boleh diguna semula."],
-      [3,"Baju kotor. Apa perlu buat?",[["🧺","Basuh baju",1],["👃","Simpan"],["🎁","Bungkus"]],"Baju kotor perlu dibasuh."]
+      [3,"Baju kotor. Apa perlu buat?",[["🧺","Basuh baju",1],["👃","Simpan"],["🎁","Bungkus"]],"Baju kotor perlu dibasuh."],
+      [3,"Adik buang sampah merata. Apa patut kita buat?",[["🗣️","Tegur dengan baik",1],["😠","Marah"],["🙈","Tengok sahaja"]],"Tegur dengan baik."],
+      [3,"Air paip kotor. Apa perlu buat?",[["🔥","Didihkan",1],["🧊","Sejukkan"],["🍬","Tambah gula"]],"Didihkan untuk selamat."]
     ]},
   english:{name:"English",tab:"Studio English",emoji:"🎤",color:"#a8d8ea",shadow:"#7bb8d4",
     questions:[
@@ -192,16 +256,21 @@ const SUBJECTS={
       [1,"Which one is bird?",[["🐦","Bird",1],["🐱","Cat"],["🐶","Dog"]],"Bird = burung."],
       [1,"Which one is fish?",[["🐟","Fish",1],["🐱","Cat"],["🐶","Dog"]],"Fish = ikan."],
       [1,"Which one is tree?",[["🌳","Tree",1],["🌸","Flower"],["🍎","Apple"]],"Tree = pokok."],
+      [1,"Which one is sun?",[["☀️","Sun",1],["🌙","Moon"],["⭐","Star"]],"Sun = matahari."],
       [2,"Which one is apple?",[["🍎","Apple",1],["🍌","Banana"],["🍊","Orange"]],"Apple = epal."],
       [2,"Which one is banana?",[["🍌","Banana",1],["🍎","Apple"],["🍊","Orange"]],"Banana = pisang."],
       [2,"Which one is orange?",[["🍊","Orange",1],["🍎","Apple"],["🍌","Banana"]],"Orange = oren."],
       [2,"Which one is red?",[["🔴","Red",1],["🔵","Blue"],["🟢","Green"]],"Red = merah."],
       [2,"Which one is blue?",[["🔵","Blue",1],["🔴","Red"],["🟢","Green"]],"Blue = biru."],
+      [2,"Which one is green?",[["🟢","Green",1],["🔴","Red"],["🔵","Blue"]],"Green = hijau."],
+      [2,"Which one is car?",[["🚗","Car",1],["✈️","Plane"],["🚂","Train"]],"Car = kereta."],
       [3,"Bunny is hungry. What do you say?",[["🍎","I want apple.",1],["🪑","I want chair."],["🚪","I want door."]],"Apple is food. Try: I want apple."],
       [3,"What do you say in the morning?",[["🌅","Good morning",1],["🌙","Good night"],["👋","Goodbye"]],"Morning = pagi."],
       [3,"What do you say at bedtime?",[["🌙","Good night",1],["🌅","Good morning"],["👋","Goodbye"]],"Bedtime = waktu tidur."],
       [3,"Someone helps you. What do you say?",[["🙏","Thank you",1],["👋","Goodbye"],["😴","Good night"]],"When someone helps, say thank you."],
-      [3,"You meet a friend. What do you say?",[["👋","Hello",1],["😴","Good night"],["🚪","Goodbye"]],"Say hello to a friend."]
+      [3,"You meet a friend. What do you say?",[["👋","Hello",1],["😴","Good night"],["🚪","Goodbye"]],"Say hello to a friend."],
+      [3,"Teacher says hi. What do you say?",[["👋","Hello",1],["😴","Good night"],["🚪","Goodbye"]],"Say hello."],
+      [3,"You want water. What do you say?",[["💧","I want water",1],["🍎","I want apple"],["🪑","I want chair"]],"Water = air."]
     ]},
   matematik:{name:"Matematik",tab:"Kedai Matematik",emoji:"🧮",color:"#ffd3a5",shadow:"#e6b07a",
     questions:[
@@ -210,16 +279,21 @@ const SUBJECTS={
       [1,"Bentuk mana bulat?",[["⚪","Bulat",1],["⬛","Segi empat"],["🔺","Segi tiga"]],"Bulat seperti bola."],
       [1,"Mana ada 2 ikan?",[["🐟🐟","Dua",1],["🐟","Satu"],["🐟🐟🐟","Tiga"]],"Kira satu-satu."],
       [1,"Mana ada 1 bunga?",[["🌸","Satu",1],["🌸🌸","Dua"],["🌸🌸🌸","Tiga"]],"Kira satu-satu."],
+      [1,"Bentuk mana segi tiga?",[["🔺","Segi tiga",1],["⚪","Bulat"],["⬛","Segi empat"]],"Segi tiga ada 3 sisi."],
       [2,"4 + 2 = ?",[["6️⃣","6",1],["5️⃣","5"],["7️⃣","7"]],"Kira: 4, kemudian 5, 6."],
       [2,"7 − 3 = ?",[["4️⃣","4",1],["3️⃣","3"],["5️⃣","5"]],"Kira: 7, kemudian 6, 5, 4."],
       [2,"2, 4, 6, ... Apa seterusnya?",[["8️⃣","8",1],["7️⃣","7"],["9️⃣","9"]],"Tambah 2 setiap kali."],
       [2,"5 + 5 = ?",[["🔟","10",1],["8️⃣","8"],["9️⃣","9"]],"Lima tambah lima."],
       [2,"9 − 4 = ?",[["5️⃣","5",1],["4️⃣","4"],["6️⃣","6"]],"Kira: 9, kemudian 8, 7, 6, 5."],
+      [2,"8 + 1 = ?",[["9️⃣","9",1],["8️⃣","8"],["🔟","10"]],"8 tambah 1."],
+      [2,"10 − 5 = ?",[["5️⃣","5",1],["4️⃣","4"],["6️⃣","6"]],"10 tolak 5."],
       [3,"Epal RM 2. Kiko beli 1 epal. Berapa perlu bayar?",[["💰","RM 2",1],["💰","RM 1"],["💰","RM 3"]],"Lihat papan tanda: RM 2."],
       [3,"3 + 4 = ?",[["7️⃣","7",1],["6️⃣","6"],["8️⃣","8"]],"Kira: 3, kemudian 4, 5, 6, 7."],
       [3,"Ali ada 5 gula-gula, bagi 2. Tinggal?",[["3️⃣","3",1],["2️⃣","2"],["4️⃣","4"]],"5 tolak 2."],
       [3,"RM 5 − RM 2 = ?",[["💰","RM 3",1],["💰","RM 2"],["💰","RM 4"]],"Lima tolak dua."],
-      [3,"6 + 3 = ?",[["9️⃣","9",1],["8️⃣","8"],["🔟","10"]],"Kira: 6, kemudian 7, 8, 9."]
+      [3,"6 + 3 = ?",[["9️⃣","9",1],["8️⃣","8"],["🔟","10"]],"Kira: 6, kemudian 7, 8, 9."],
+      [3,"Biskut RM 3. Beli 2. Berapa?",[["💰","RM 6",1],["💰","RM 3"],["💰","RM 5"]],"3 + 3 = 6."],
+      [3,"Adik ada 4, kakak bagi 3. Jumlah?",[["7️⃣","7",1],["6️⃣","6"],["8️⃣","8"]],"4 tambah 3."]
     ]},
   bm:{name:"Bahasa Melayu",tab:"Perpustakaan Bahasa",emoji:"📚",color:"#c8b6e2",shadow:"#a390c4",
     questions:[
@@ -228,16 +302,21 @@ const SUBJECTS={
       [1,"Huruf apa selepas A?",[["B","B",1],["C","C"],["D","D"]],"A, B, C..."],
       [1,"Huruf apa selepas E?",[["F","F",1],["G","G"],["H","H"]],"E, F, G..."],
       [1,"Bunyi apa dulu dalam 'nasi'?",[["N","N",1],["S","S"],["A","A"]],"Sebut: n-a..."],
+      [1,"Bunyi akhir dalam 'bola'?",[["A","A",1],["B","B"],["L","L"]],"bo-la, bunyi akhir a."],
       [2,"ba + ba = ?",[["📖","baba",1],["📖","buku"],["📖","bola"]],"Susun: ba, kemudian ba."],
       [2,"bu + ku = ?",[["📖","buku",1],["📖","baba"],["📖","bola"]],"Susun: bu, kemudian ku."],
       [2,"bo + la = ?",[["📖","bola",1],["📖","buku"],["📖","baba"]],"Susun: bo, kemudian la."],
       [2,"ma + ta = ?",[["📖","mata",1],["📖","mama"],["📖","nasi"]],"Susun: ma, kemudian ta."],
       [2,"na + si = ?",[["📖","nasi",1],["📖","naga"],["📖","nadi"]],"Susun: na, kemudian si."],
+      [2,"se + ko + lah = ?",[["📖","sekolah",1],["📖","semak"],["📖","selalu"]],"se-ko-lah."],
+      [2,"pe + na = ?",[["📖","pena",1],["📖","penuh"],["📖","pagi"]],"pe-na."],
       [3,"Ali ada kucing. Kucing suka apa?",[["🥛","Susu",1],["🪵","Kayu"],["🪨","Batu"]],"Ali beri kucing susu."],
       [3,"Siti ada buku. Siti suka apa?",[["📖","Membaca",1],["😴","Tidur"],["🎮","Main game"]],"Buku untuk membaca."],
       [3,"Ali makan nasi. Ali guna apa?",[["🥄","Sudu",1],["✏️","Pensel"],["📱","Telefon"]],"Sudu untuk makan."],
       [3,"Siti sejuk. Siti pakai apa?",[["🧥","Baju",1],["🕶️","Cermin mata"],["🎩","Topi"]],"Baju untuk kehangatan."],
-      [3,"Adik menangis. Kita patut?",[["🤗","Pujuk",1],["😂","Ketawa"],["🙈","Tengok sahaja"]],"Pujuk adik yang menangis."]
+      [3,"Adik menangis. Kita patut?",[["🤗","Pujuk",1],["😂","Ketawa"],["🙈","Tengok sahaja"]],"Pujuk adik yang menangis."],
+      [3,"Kucing mengeong. Bunyi apa?",[["🐱","Miau",1],["🐶","Woof"],["🐦","Ciap"]],"Kucing bunyi miau."],
+      [3,"Bila nak tidur, kita ucap apa?",[["🌙","Selamat malam",1],["🌅","Selamat pagi"],["👋","Selamat tinggal"]],"Waktu tidur = malam."]
     ]}
 };
 
@@ -250,6 +329,8 @@ const state={
   cumulative:load(K.cumulative,0),
   unlockedStickers:load(K.stickers,[]),
   juara:load(K.juara,false),
+  stages:load(K.stages,{sains:0,english:0,matematik:0,bm:0}),
+  daily:load(K.daily,null),
   score:0,combo:0,
   completed:new Set(),
   subject:null,questions:[],
@@ -259,32 +340,122 @@ const state={
   profileAvatar:null,profileName:null,
   miniGame:null,
   finalQuestions:[],finalIndex:0,finalAnswered:false,finalPicked:-1,finalWrongCount:0,finalFeedback:"",finalFeedbackType:"",
-  sessionStats:{attempted:0,correctFirst:0,wrongFirst:0,startTime:0}
+  sessionStats:{attempted:0,correctFirst:0,wrongFirst:0,startTime:0},
+  restPromptShown:false
 };
 const app=document.getElementById("app");
+let restInterval=null;
 
 /* ============ HELPERS ============ */
 function renderMuteBtn(){return `<button class="floating-mute" onclick="toggleMute()" title="Bunyi">${state.muted?"🔇":"🔊"}</button>`}
-function renderStars(){const stars=Object.keys(SUBJECTS).map(k=>{const done=state.completed.has(k);return `<span class="${done?"star-earned":"star-empty"}">⭐</span>`}).join("");const j=state.juara?`<span class="star-earned">🏅</span>`:"";return `<div class="stars">${stars}${j}</div>`}
+function renderStars(){
+  const stars=Object.keys(SUBJECTS).map(k=>{const done=state.completed.has(k);return `<span class="${done?"star-earned":"star-empty"}">⭐</span>`}).join("");
+  const j=state.juara?`<span class="star-earned">🏅</span>`:"";
+  return `<div class="stars">${stars}${j}</div>`;
+}
 function expand(arr){return {level:arr[0],prompt:arr[1],options:arr[2].map(o=>({emoji:o[0],label:o[1],correct:!!o[2]})),hint:arr[3]}}
+function cloneQ(q){return {level:q.level,prompt:q.prompt,options:q.options.map(o=>({emoji:o.emoji,label:o.label,correct:o.correct})),hint:q.hint}}
+function stageNum(key){return state.stages[key]||0}
+function stageLabel(n){if(n>=9)return "Tahap 10 — Master";return "Tahap "+(n+1)}
+
+function checkDailyReset(){
+  const today=new Date().toDateString();
+  const d=state.daily;
+  if(!d||d.date!==today){
+    let streak=0;
+    if(d&&d.date){
+      const y=new Date();y.setDate(y.getDate()-1);
+      if(d.date===y.toDateString()&&d.sessions>0)streak=d.streak||0;
+    }
+    state.daily={date:today,sessions:0,score:0,streak:streak};
+    save(K.daily,state.daily);
+  }
+}
+
 function pickQuestions(subjectKey){
   const bank=SUBJECTS[subjectKey].questions.map(expand);
+  const stage=Math.min(stageNum(subjectKey),9);
+  const plan=STAGE_PLANS[stage];
   const byLevel={1:[],2:[],3:[]};
   bank.forEach(q=>byLevel[q.level].push(q));
   Object.keys(byLevel).forEach(l=>byLevel[l].sort(()=>Math.random()-0.5));
-  const picked=[...byLevel[1].slice(0,2),...byLevel[2].slice(0,2),...byLevel[3].slice(0,2)];
-  picked.forEach(q=>{if(Math.random()<0.2)q.surprise=true});
+  const picked=[];
+  [1,2,3].forEach(l=>{
+    const need=plan[l];
+    if(need===0)return;
+    let pool=byLevel[l];
+    let idx=0;
+    for(let i=0;i<need;i++){
+      if(idx>=pool.length){pool=byLevel[l].slice().sort(()=>Math.random()-0.5);idx=0;}
+      picked.push(cloneQ(pool[idx]));
+      idx++;
+    }
+  });
+  picked.sort((a,b)=>a.level-b.level);
+  const surpriseChance=Math.min(0.1+stage*0.02,0.3);
+  picked.forEach(q=>{if(Math.random()<surpriseChance)q.surprise=true});
   return picked;
 }
-function addPoints(pts){state.score+=pts;state.cumulative+=pts;save(K.cumulative,state.cumulative);if(state.score>state.highscore){state.highscore=state.score;save(K.highscore,state.highscore)}checkStickers()}
-function checkStickers(){STICKERS.forEach((st,idx)=>{if(state.cumulative>=st.at&&!state.unlockedStickers.includes(idx)){state.unlockedStickers.push(idx);setTimeout(()=>{launchConfetti(50);playApplause()},200)}});save(K.stickers,state.unlockedStickers)}
-function showLevelToast(msg){const t=document.createElement("div");t.className="level-up-toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+
+function addPoints(pts){
+  state.score+=pts;
+  state.cumulative+=pts;
+  if(state.daily){state.daily.score=(state.daily.score||0)+pts;save(K.daily,state.daily)}
+  save(K.cumulative,state.cumulative);
+  if(state.score>state.highscore){state.highscore=state.score;save(K.highscore,state.highscore)}
+  checkStickers();
+}
+function checkStickers(){
+  STICKERS.forEach((st,idx)=>{
+    if(state.cumulative>=st.at&&!state.unlockedStickers.includes(idx)){
+      state.unlockedStickers.push(idx);
+      setTimeout(()=>{launchConfetti(50);playApplause()},200);
+    }
+  });
+  save(K.stickers,state.unlockedStickers);
+}
+function showLevelToast(msg){
+  const t=document.createElement("div");t.className="level-up-toast";t.textContent=msg;
+  document.body.appendChild(t);setTimeout(()=>t.remove(),2400);
+}
+
+function updateMusic(){
+  if(state.muted){stopMusic();return}
+  if(state.screen==="menu"){startMusic()}
+  else{stopMusic()}
+}
+
+/* ============ REST TIMER ============ */
+function startRestWatch(){
+  if(restInterval)clearInterval(restInterval);
+  state.restPromptShown=false;
+  restInterval=setInterval(()=>{
+    if(state.restPromptShown)return;
+    if(!state.sessionStats.startTime)return;
+    if(["welcome","profile","tomorrow"].includes(state.screen))return;
+    const elapsed=(Date.now()-state.sessionStats.startTime)/60000;
+    if(elapsed>=10){
+      state.restPromptShown=true;
+      showRestModal();
+    }
+  },5000);
+}
+function showRestModal(){
+  const m=document.createElement("div");
+  m.id="rest-modal";m.className="modal-overlay";
+  m.innerHTML=`<div class="modal-box"><div class="modal-emoji">⏰</div><h2>10 Minit!</h2><p>Awak dah main 10 minit. Nak rehat sekejap atau terus?</p><button class="btn btn-primary btn-big" onclick="dismissRest()">Teruskan ▶</button><br><button class="btn" onclick="stopForRest()">Rehat 🛏️</button></div>`;
+  document.body.appendChild(m);
+}
+function dismissRest(){const m=document.getElementById("rest-modal");if(m)m.remove()}
+function stopForRest(){dismissRest();state.screen="end";playBigApplause();launchConfetti(80);render()}
 
 /* ============ RENDER ============ */
 function render(){
+  updateMusic();
   const s=state.screen;
   if(s==="welcome")renderWelcome();
   else if(s==="profile")renderProfile();
+  else if(s==="tomorrow")renderTomorrow();
   else if(s==="menu")renderMenu();
   else if(s==="question")renderQuestion();
   else if(s==="end")renderEnd();
@@ -295,14 +466,15 @@ function render(){
   else if(s==="finalEnd")renderFinalEnd();
 }
 
-/* ============ WELCOME ============ */
+/* ============ SCREENS ============ */
 function renderWelcome(){
-  const guide=state.showParentGuide?`<div class="parent-guide"><h3>Panduan Ibu Bapa</h3><ol><li>Duduk bersama 1–2 minit pertama untuk tunjuk cara tekan tab.</li><li>Biarkan kanak-kanak cuba sendiri — game sudah ada arahan teks.</li><li>Jangan betulkan terus — biar game beri hint dahulu.</li><li>Tanya selepas habis: "Tadi belajar apa?"</li><li>Hadkan 10–15 minit dan ulang pada hari lain.</li></ol><p style="margin:8px 0 0;font-size:.85rem;">Tiada internet • Tiada iklan • Tiada data peribadi</p></div>`:"";
+  const guide=state.showParentGuide?`<div class="parent-guide"><h3>Panduan Ibu Bapa</h3><ol><li>Duduk bersama 1–2 minit pertama untuk tunjuk cara tekan tab.</li><li>Biarkan kanak-kanak cuba sendiri.</li><li>Jangan betulkan terus — biar game beri hint dahulu.</li><li>Tanya selepas habis: "Tadi belajar apa?"</li><li>Hadkan 10 minit dan ulang pada hari lain. 2 sesi sehari sahaja.</li></ol><p style="margin:8px 0 0;font-size:.85rem;">Tiada internet • Tiada iklan • Tiada data peribadi</p></div>`:"";
   const greeting=state.player?`<p style="font-size:1.2rem;font-weight:600;margin:8px 0;">Hai, ${state.player.avatar} ${state.player.name}!</p>`:"";
-  app.innerHTML=`${renderMuteBtn()}<div class="screen"><div class="dancing-row"><span>🎈</span><span>🌈</span><span>⭐</span><span>🎵</span><span>🎉</span></div><div class="owl">🦉</div><h1>Bandar Ceria</h1><p class="happy-banner">Misi Kecil, Belajar Besar!</p>${greeting}<p style="font-size:1rem;max-width:420px;margin:0 auto 20px;">Hai! Saya Pak Owl. Mari teroka 4 portal ilmu — Sains, English, Matematik, dan Bahasa Melayu!</p><button class="btn btn-primary btn-big" onclick="startGame()">▶ Mula</button><button class="btn" onclick="toggleParentGuide()">📖 Panduan Ibu Bapa</button>${guide}</div>`;
+  const today=new Date().toDateString();
+  const sessionsLeft=(state.daily&&state.daily.date===today)?Math.max(0,2-state.daily.sessions):2;
+  app.innerHTML=`${renderMuteBtn()}<div class="screen"><div class="dancing-row"><span>🎈</span><span>🌈</span><span>⭐</span><span>🎵</span><span>🎉</span></div><div class="owl">🦉</div><h1>Bandar Ceria</h1><p class="happy-banner">Misi Kecil, Belajar Besar!</p>${greeting}<p style="font-size:1rem;max-width:420px;margin:0 auto 8px;">Hai! Saya Pak Owl. Mari teroka 4 portal ilmu — Sains, English, Matematik, dan Bahasa Melayu!</p><p style="font-size:.85rem;color:#a05a12;margin:4px 0 16px;">Sesi hari ini: ${sessionsLeft}/2</p><button class="btn btn-primary btn-big" onclick="startGame()">▶ Mula</button><button class="btn" onclick="toggleParentGuide()">📖 Panduan Ibu Bapa</button>${guide}</div>`;
 }
 
-/* ============ PROFILE ============ */
 function renderProfile(){
   const avatars=AVATARS.map(a=>`<button class="pick-item avatar ${state.profileAvatar===a?"selected":""}" onclick="pickAvatar('${a}')">${a}</button>`).join("");
   const names=NICKNAMES.map(n=>`<button class="pick-item ${state.profileName===n?"selected":""}" onclick="pickName('${n}')">${n}</button>`).join("");
@@ -313,18 +485,19 @@ function pickAvatar(a){state.profileAvatar=a;render()}
 function pickName(n){state.profileName=n;render()}
 function confirmProfile(){if(!state.profileAvatar||!state.profileName)return;state.player={avatar:state.profileAvatar,name:state.profileName};save(K.player,state.player);startGame()}
 
-/* ============ MENU (JOURNEY MAP) ============ */
+function renderTomorrow(){
+  const d=state.daily||{streak:0,score:0};
+  app.innerHTML=`${renderMuteBtn()}<div class="screen"><div class="tomorrow-emoji">🌙</div><h1>Jumpa Esok!</h1><p style="font-size:1.1rem;margin:16px 0;">Awak dah main 2 sesi hari ini! 🎉</p><p style="font-size:1rem;margin:8px 0;color:#666;">Rehat dulu ya. Jumpa lagi esok!</p><div class="daily-badge">🔥 Streak: ${d.streak||0} hari</div><div class="daily-badge">⭐ Mata hari ini: ${d.score||0}</div><div class="actions"><button class="btn btn-small" onclick="showStickers()">🎨 Stiker</button><button class="btn btn-small" onclick="showReport()">📊 Laporan</button></div></div>`;
+}
+
 function renderMenu(){
   const p=state.player;
+  const d=state.daily||{streak:0,score:0};
   const buildings=Object.keys(SUBJECTS).map(key=>{
     const s=SUBJECTS[key];
     const done=state.completed.has(key);
-    return `<button class="building ${done?"done":""}" style="background:${s.color};box-shadow:0 5px 0 ${s.shadow}${done?",0 0 26px rgba(255,200,80,.75),0 0 0 3px rgba(255,200,80,.5)":""}" onclick="openSubject('${key}')">
-      <span class="sparkle s1">✨</span><span class="sparkle s2">✨</span>
-      <span class="b-emoji">${s.emoji}</span>
-      <span class="b-name">${s.tab}</span>
-      <span class="b-sub">${s.name}${done?" — Selesai!":""}</span>
-    </button>`;
+    const st=stageNum(key);
+    return `<button class="building ${done?"done":""}" style="background:${s.color};box-shadow:0 5px 0 ${s.shadow}${done?",0 0 26px rgba(255,200,80,.75),0 0 0 3px rgba(255,200,80,.5)":""}" onclick="openSubject('${key}')"><span class="sparkle s1">✨</span><span class="sparkle s2">✨</span><span class="b-emoji">${s.emoji}</span><span class="b-name">${s.tab}</span><span class="b-sub">${s.name} • ${stageLabel(st)}${done?" ⭐":""}</span></button>`;
   }).join("");
   const allDone=state.completed.size===4;
   const finalBtn=`<button class="final-card" ${allDone?"":"disabled"} onclick="startFinalChallenge()"><span class="f-emoji">🏆</span><span>${allDone?"Cabaran Akhir!":"Cabaran Akhir (Selesaikan 4 portal)"}</span></button>`;
@@ -332,12 +505,11 @@ function renderMenu(){
   const totalStickers=STICKERS.length+1;
   const unlockedCount=state.unlockedStickers.length+(state.juara?1:0);
 
-  app.innerHTML=`${renderMuteBtn()}<div class="topbar">${renderStars()}</div><div class="screen"><div class="dancing-row"><span>🎈</span><span>🌈</span><span>🎵</span><span>⭐</span><span>🎉</span></div><h2>Hai, ${p.avatar} ${p.name}!</h2><p class="happy-banner">${happyMsg}</p><div class="score-box"><div><div class="label">Mata</div><div class="big">${state.score}</div></div><div class="divider"></div><div><div class="label">Rekod</div><div class="mini">🏆 ${state.highscore}</div></div><div class="divider"></div><div><div class="label">Stiker</div><div class="mini">${unlockedCount}/${totalStickers}</div></div></div>
+  app.innerHTML=`${renderMuteBtn()}<div class="topbar">${renderStars()}</div><div class="screen"><div class="dancing-row"><span>🎈</span><span>🌈</span><span>🎵</span><span>⭐</span><span>🎉</span></div><h2>Hai, ${p.avatar} ${p.name}!</h2><div class="daily-badge">🔥 Streak: ${d.streak||0} hari</div><p class="happy-banner">${happyMsg}</p><div class="score-box"><div><div class="label">Mata Hari Ini</div><div class="big">${d.score||0}</div></div><div class="divider"></div><div><div class="label">Rekod</div><div class="mini">🏆 ${state.highscore}</div></div><div class="divider"></div><div><div class="label">Stiker</div><div class="mini">${unlockedCount}/${totalStickers}</div></div></div><p style="font-size:.8rem;color:#8a6a3a;margin:2px 0 8px;">💎 Jumlah keseluruhan: ${state.cumulative} mata</p>
   <div class="map-container"><div class="map-grid">${buildings}</div>${finalBtn}</div>
   <div class="actions"><button class="btn btn-small" onclick="showStickers()">🎨 Stiker</button><button class="btn btn-small" onclick="showReport()">📊 Laporan</button>${state.completed.size>0?`<button class="btn btn-primary" onclick="finishGame()">🏁 Tamat</button>`:""}</div></div>`;
 }
 
-/* ============ QUESTION ============ */
 function renderQuestion(){
   const s=SUBJECTS[state.subject];
   const q=state.questions[state.qIndex];
@@ -346,6 +518,7 @@ function renderQuestion(){
   const levelClass="l"+level;
   const isSurprise=!!q.surprise;
   const surpriseBanner=isSurprise?`<div class="surprise-banner">🎁 Soalan Kejutan! 2x Mata! 🎁</div>`:"";
+  const st=stageNum(state.subject);
 
   const dots=state.questions.map((qq,i)=>{
     let cls="dot lvl"+qq.level;
@@ -361,10 +534,9 @@ function renderQuestion(){
     return `<button class="${cls}" ${state.answered?"disabled":""} onclick="answer(${i})"><span class="emoji">${opt.emoji}</span><span>${opt.label}</span></button>`;
   }).join("");
 
-  app.innerHTML=`${renderMuteBtn()}<div class="topbar">${renderStars()}<button class="icon-btn" onclick="backToMenu()" title="Menu">🏠</button></div><div class="screen">${surpriseBanner}<div class="q-progress">${dots}</div><div class="level-badge ${levelClass}">${levelLabel} ⭐</div><h2 style="color:${s.color}">${s.tab}</h2><div class="prompt">${q.prompt}</div><div class="options">${options}</div><div class="feedback ${state.feedbackType}">${state.feedback}</div><div class="combo-msg">${state.comboMsg}</div><div class="actions">${state.answered?`<button class="btn btn-primary" onclick="nextQuestion()">Seterusnya ▶</button>`:""}</div></div>`;
+  app.innerHTML=`${renderMuteBtn()}<div class="topbar">${renderStars()}<button class="icon-btn" onclick="backToMenu()" title="Menu">🏠</button></div><div class="screen">${surpriseBanner}<div class="q-progress">${dots}</div><div class="q-counter">Soalan ${state.qIndex+1} / ${state.questions.length}</div><div class="stage-badge">🎯 ${stageLabel(st)}</div><div class="level-badge ${levelClass}">${levelLabel} ⭐</div><h2 style="color:${s.color}">${s.tab}</h2><div class="prompt">${q.prompt}</div><div class="options">${options}</div><div class="feedback ${state.feedbackType}">${state.feedback}</div><div class="combo-msg">${state.comboMsg}</div><div class="actions">${state.answered?`<button class="btn btn-primary" onclick="nextQuestion()">Seterusnya ▶</button>`:""}</div></div>`;
 }
 
-/* ============ MINI-GAME ============ */
 function renderMinigame(){
   const mg=state.miniGame;
   if(!mg){backToMenu();return}
@@ -375,7 +547,6 @@ function renderMinigame(){
     if(mg.firstPick===i)cls+=" picked";
     return `<button class="${cls}" onclick="mgTap(${i})">${c.emoji}</button>`;
   }).join("");
-
   app.innerHTML=`${renderMuteBtn()}<div class="topbar"><div></div><button class="icon-btn" onclick="backToMenu()" title="Menu">🏠</button></div><div class="screen"><h2>🎮 Mini-Game</h2><p class="happy-banner">Padankan pasangan yang sama!</p><div class="mg-grid">${cards}</div>${done?`<p class="feedback good">Hebat! +20 mata bonus! 👏</p><button class="btn btn-primary btn-big" onclick="endMiniGame()">Seterusnya ▶</button>`:`<p class="hint-text">Tekan 2 kad yang sama</p><button class="btn btn-small" onclick="endMiniGame()">Langkau</button>`}</div>`;
 }
 function mgTap(i){
@@ -390,18 +561,17 @@ function mgTap(i){
     if(first.emoji===c.emoji){
       first.matched=true;c.matched=true;mg.matchedPairs++;mg.firstPick=null;
       playApplause();launchConfetti(30);
-      if(mg.matchedPairs>=3){addPoints(20);playDing();launchConfetti(60)}
+      if(mg.matchedPairs>=3){addPoints(20);playDing();playBigApplause();launchConfetti(60)}
     }else{mg.firstPick=null}
   }
   render();
 }
 function endMiniGame(){
   state.miniGame=null;state.subject=null;state.screen="menu";
-  playApplause();launchConfetti(80);
+  playBigApplause();launchConfetti(80);
   render();
 }
 
-/* ============ FINAL CHALLENGE ============ */
 function renderFinal(){
   const q=state.finalQuestions[state.finalIndex];
   const s=SUBJECTS[q.subject];
@@ -417,7 +587,6 @@ function renderFinal(){
     if(state.finalPicked===i&&!opt.correct)cls+=" wrong";
     return `<button class="${cls}" ${state.finalAnswered?"disabled":""} onclick="finalAnswer(${i})"><span class="emoji">${opt.emoji}</span><span>${opt.label}</span></button>`;
   }).join("");
-
   app.innerHTML=`${renderMuteBtn()}<div class="topbar">${renderStars()}<button class="icon-btn" onclick="backToMenu()" title="Menu">🏠</button></div><div class="screen"><div class="final-banner">🏆 CABARAN AKHIR 🏆</div><div class="q-progress">${dots}</div><div class="level-badge l3">${s.tab} — Paling Susah! 🔥</div><h2 style="color:${s.color}">${s.tab}</h2><div class="prompt">${q.prompt}</div><div class="options">${options}</div><div class="feedback ${state.finalFeedbackType}">${state.finalFeedback}</div><div class="actions">${state.finalAnswered?`<button class="btn btn-primary" onclick="finalNext()">Seterusnya ▶</button>`:""}</div></div>`;
 }
 function finalAnswer(index){
@@ -451,7 +620,7 @@ function finalNext(){
   if(state.finalIndex>=state.finalQuestions.length){
     if(!state.juara){state.juara=true;save(K.juara,true)}
     state.screen="finalEnd";
-    playApplause();launchConfetti(150);
+    playBigApplause();launchConfetti(150);
     render();return;
   }
   render();
@@ -465,7 +634,7 @@ function startFinalChallenge(){
   const picked=subjects.map(key=>{
     const lvl3=SUBJECTS[key].questions.map(expand).filter(q=>q.level===3);
     const q=lvl3[Math.floor(Math.random()*lvl3.length)];
-    return {...q,subject:key};
+    return Object.assign({},q,{subject:key});
   });
   picked.sort(()=>Math.random()-0.5);
   state.finalQuestions=picked;state.finalIndex=0;state.finalAnswered=false;state.finalPicked=-1;state.finalWrongCount=0;state.finalFeedback="";state.finalFeedbackType="";
@@ -473,30 +642,57 @@ function startFinalChallenge(){
   render();
 }
 
-/* ============ END / STICKERS / REPORT ============ */
 function renderEnd(){
   const count=state.completed.size;
   const allDone=count===4;
   const msg=allDone?"Tahniah! Awak dapat 4 Bintang Ceria! 🎉":`Awak dapat ${count} Bintang Ceria. Bagus! ⭐`;
-  app.innerHTML=`${renderMuteBtn()}<div class="screen"><div class="dancing-row"><span>🎉</span><span>⭐</span><span>🎈</span><span>🌟</span><span>🎊</span></div><div class="owl">🏆</div><h1>${allDone?"Cemerlang!":"Syabas!"}</h1><p class="happy-banner">${msg}</p><p style="font-size:1.2rem;margin:8px 0;">Mata sesi ini: <b>${state.score}</b></p><p style="font-size:1rem;margin:0 0 20px;">Jumlah mata keseluruhan: <b>${state.cumulative}</b></p><button class="btn btn-primary btn-big" onclick="restartGame()">🔄 Main Lagi</button><button class="btn" onclick="backToMenu()">🏠 Menu</button></div>`;
+  const d=state.daily||{score:0};
+  app.innerHTML=`${renderMuteBtn()}<div class="screen"><div class="dancing-row"><span>🎉</span><span>⭐</span><span>🎈</span><span>🌟</span><span>🎊</span></div><div class="owl">🏆</div><h1>${allDone?"Cemerlang!":"Syabas!"}</h1><p class="happy-banner">${msg}</p><p style="font-size:1.1rem;margin:8px 0;">Mata sesi ini: <b>${state.score}</b></p><p style="font-size:1rem;margin:4px 0;">Mata hari ini: <b>${d.score||0}</b></p><p style="font-size:.9rem;margin:0 0 20px;color:#8a6a3a;">Jumlah keseluruhan: ${state.cumulative}</p><button class="btn btn-primary btn-big" onclick="restartGame()">🔄 Main Lagi</button><button class="btn" onclick="backToMenu()">🏠 Menu</button></div>`;
 }
+
 function renderStickers(){
   const cards=STICKERS.map((st,idx)=>{const u=state.unlockedStickers.includes(idx);return `<div class="sticker-card ${u?"unlocked":"locked"}"><div class="em">${st.emoji}</div><div class="name">${st.name}</div><div class="need">${u?"✅ Dibuka":st.at+" mata"}</div></div>`}).join("");
   const jc=`<div class="sticker-card juara ${state.juara?"unlocked":"locked"}"><div class="em">🏅</div><div class="name">Juara Bandar</div><div class="need">${state.juara?"✅ Dibuka":"Cabaran Akhir"}</div></div>`;
   app.innerHTML=`${renderMuteBtn()}<div class="topbar"><div></div><button class="icon-btn" onclick="backToMenu()" title="Menu">🏠</button></div><div class="screen"><h1>Koleksi Stiker</h1><p style="margin:0 0 8px;color:#888;">Jumlah mata: <b>${state.cumulative}</b></p><div class="sticker-grid">${cards}${jc}</div><p class="hint-text">Kumpul mata & lulus Cabaran Akhir untuk buka semua! 🎁</p></div>`;
 }
+
 function renderReport(){
   const st=state.sessionStats;
   const elapsed=st.startTime?Math.floor((Date.now()-st.startTime)/1000):0;
   const min=Math.floor(elapsed/60),sec=elapsed%60;
-  app.innerHTML=`${renderMuteBtn()}<div class="topbar"><div></div><button class="icon-btn" onclick="backToMenu()" title="Menu">🏠</button></div><div class="screen"><h1>Laporan Ibu Bapa</h1><div class="report-box"><div class="report-row"><span class="k">Nama</span><span class="v">${state.player.avatar} ${state.player.name}</span></div><div class="report-row"><span class="k">Soalan dicuba</span><span class="v">${st.attempted}</span></div><div class="report-row"><span class="k">Betul (cubaan pertama)</span><span class="v">${st.correctFirst}</span></div><div class="report-row"><span class="k">Salah (cubaan pertama)</span><span class="v">${st.wrongFirst}</span></div><div class="report-row"><span class="k">Masa bermain</span><span class="v">${min} min ${sec} saat</span></div><div class="report-row"><span class="k">Mata sesi ini</span><span class="v">${state.score}</span></div><div class="report-row"><span class="k">Rekod terbaik</span><span class="v">🏆 ${state.highscore}</span></div><div class="report-row"><span class="k">Jumlah mata keseluruhan</span><span class="v">${state.cumulative}</span></div><div class="report-row"><span class="k">Stiker dibuka</span><span class="v">${state.unlockedStickers.length+(state.juara?1:0)}/${STICKERS.length+1}</span></div><div class="report-row"><span class="k">Juara Bandar</span><span class="v">${state.juara?"🏅 Ya":"Belum"}</span></div></div><div class="actions"><button class="btn btn-small" onclick="resetProgress()">🗑️ Set Semula Progres</button></div><p class="hint-text">Data disimpan dalam tablet sahaja. Tiada dihantar ke internet.</p></div>`;
+  const d=state.daily||{streak:0,score:0};
+  const stageRows=Object.keys(SUBJECTS).map(key=>`<div class="report-row"><span class="k">Tahap ${SUBJECTS[key].name}</span><span class="v">${stageLabel(stageNum(key))}</span></div>`).join("");
+  app.innerHTML=`${renderMuteBtn()}<div class="topbar"><div></div><button class="icon-btn" onclick="backToMenu()" title="Menu">🏠</button></div><div class="screen"><h1>Laporan Ibu Bapa</h1><div class="report-box"><div class="report-row"><span class="k">Nama</span><span class="v">${state.player.avatar} ${state.player.name}</span></div><div class="report-row"><span class="k">Streak harian</span><span class="v">🔥 ${d.streak||0} hari</span></div><div class="report-row"><span class="k">Sesi hari ini</span><span class="v">${d.sessions||0}/2</span></div><div class="report-row"><span class="k">Mata hari ini</span><span class="v">${d.score||0}</span></div><div class="report-row"><span class="k">Soalan dicuba (sesi ini)</span><span class="v">${st.attempted}</span></div><div class="report-row"><span class="k">Betul (cubaan pertama)</span><span class="v">${st.correctFirst}</span></div><div class="report-row"><span class="k">Salah (cubaan pertama)</span><span class="v">${st.wrongFirst}</span></div><div class="report-row"><span class="k">Masa bermain</span><span class="v">${min} min ${sec} saat</span></div><div class="report-row"><span class="k">Mata sesi ini</span><span class="v">${state.score}</span></div><div class="report-row"><span class="k">Rekod terbaik</span><span class="v">🏆 ${state.highscore}</span></div><div class="report-row"><span class="k">Jumlah keseluruhan</span><span class="v">${state.cumulative}</span></div><div class="report-row"><span class="k">Stiker dibuka</span><span class="v">${state.unlockedStickers.length+(state.juara?1:0)}/${STICKERS.length+1}</span></div><div class="report-row"><span class="k">Juara Bandar</span><span class="v">${state.juara?"🏅 Ya":"Belum"}</span></div>${stageRows}</div><div class="actions"><button class="btn btn-small" onclick="resetProgress()">🗑️ Set Semula Progres</button></div><p class="hint-text">Data disimpan dalam tablet sahaja. Tiada dihantar ke internet.</p></div>`;
 }
 
 /* ============ ACTIONS ============ */
-function toggleMute(){state.muted=!state.muted;save(K.muted,state.muted);if(state.muted)stopMusic();else if(state.screen==="menu"||state.screen==="question")startMusic();render()}
-function startGame(){if(!state.player){state.screen="profile";state.profileAvatar=null;state.profileName=null;render();return}state.screen="menu";if(!state.sessionStats.startTime)state.sessionStats.startTime=Date.now();if(!state.muted)setTimeout(()=>startMusic(),200);render()}
+function toggleMute(){
+  state.muted=!state.muted;save(K.muted,state.muted);
+  if(state.muted)stopMusic();
+  else if(state.screen==="menu")startMusic();
+  render();
+}
+function startGame(){
+  if(!state.player){state.screen="profile";state.profileAvatar=null;state.profileName=null;render();return}
+  checkDailyReset();
+  if(state.daily.sessions>=2){state.screen="tomorrow";render();return}
+  state.daily.sessions++;
+  if(state.daily.sessions===1)state.daily.streak=(state.daily.streak||0)+1;
+  save(K.daily,state.daily);
+  state.screen="menu";
+  if(!state.sessionStats.startTime)state.sessionStats.startTime=Date.now();
+  startRestWatch();
+  render();
+}
 function toggleParentGuide(){state.showParentGuide=!state.showParentGuide;render()}
-function openSubject(key){state.subject=key;state.questions=pickQuestions(key);state.qIndex=0;state.wrongCount=0;state.pickedIndex=-1;state.answered=false;state.feedback="";state.feedbackType="";state.comboMsg="";state.screen="question";render()}
+function openSubject(key){
+  state.subject=key;state.questions=pickQuestions(key);state.qIndex=0;state.wrongCount=0;
+  state.pickedIndex=-1;state.answered=false;state.feedback="";state.feedbackType="";state.comboMsg="";
+  state.screen="question";
+  const st=stageNum(key);
+  if(st>0)setTimeout(()=>showLevelToast("🎯 "+stageLabel(st)+" — soalan lebih mencabar!"),300);
+  render();
+}
 
 function answer(index){
   if(state.answered)return;
@@ -545,12 +741,22 @@ function answer(index){
 
 function nextQuestion(){
   const prevLevel=state.questions[state.qIndex].level;
-  state.qIndex++;state.wrongCount=0;state.pickedIndex=-1;state.answered=false;state.feedback="";state.feedbackType="";state.comboMsg="";
+  state.qIndex++;state.wrongCount=0;state.pickedIndex=-1;state.answered=false;
+  state.feedback="";state.feedbackType="";state.comboMsg="";
   if(state.qIndex>=state.questions.length){
-    state.completed.add(state.subject);
     const subjKey=state.subject;
-    playApplause();launchConfetti(80);
-    setTimeout(()=>startMiniGame(subjKey),600);
+    state.completed.add(subjKey);
+    if(state.stages[subjKey]<9){
+      state.stages[subjKey]=(state.stages[subjKey]||0)+1;
+      save(K.stages,state.stages);
+      const newStage=state.stages[subjKey];
+      playBigApplause();launchConfetti(90);
+      setTimeout(()=>showLevelToast("⬆️ "+SUBJECTS[subjKey].name+": "+stageLabel(newStage)+" dibuka!"),250);
+    }else{
+      playBigApplause();launchConfetti(90);
+      setTimeout(()=>showLevelToast("🏅 "+SUBJECTS[subjKey].name+": Master!"),250);
+    }
+    setTimeout(()=>startMiniGame(subjKey),800);
     return;
   }
   const newLevel=state.questions[state.qIndex].level;
@@ -580,22 +786,32 @@ function backToMenu(){
   state.feedback="";state.feedbackType="";state.comboMsg="";state.pickedIndex=-1;
   state.miniGame=null;
   state.finalQuestions=[];state.finalIndex=0;state.finalAnswered=false;state.finalPicked=-1;state.finalWrongCount=0;state.finalFeedback="";state.finalFeedbackType="";
-  if(!state.muted)startMusic();
   render();
 }
-function finishGame(){state.screen="end";playApplause();launchConfetti(100);render()}
-function restartGame(){state.completed=new Set();state.score=0;state.combo=0;state.subject=null;state.qIndex=0;state.answered=false;state.feedback="";state.feedbackType="";state.comboMsg="";state.pickedIndex=-1;state.sessionStats={attempted:0,correctFirst:0,wrongFirst:0,startTime:Date.now()};state.screen="menu";if(!state.muted)startMusic();render()}
+function finishGame(){state.screen="end";playBigApplause();launchConfetti(100);render()}
+function restartGame(){
+  state.completed=new Set();state.score=0;state.combo=0;state.subject=null;state.qIndex=0;state.answered=false;
+  state.feedback="";state.feedbackType="";state.comboMsg="";state.pickedIndex=-1;
+  state.sessionStats.attempted=0;state.sessionStats.correctFirst=0;state.sessionStats.wrongFirst=0;
+  state.screen="menu";
+  render();
+}
 function showStickers(){state.screen="stickers";render()}
 function showReport(){state.screen="report";render()}
 function resetProgress(){
-  if(!confirm("Set semula semua progres? (Mata, stiker, rekod, nama, juara)"))return;
+  if(!confirm("Set semula semua progres? (Mata, stiker, rekod, nama, juara, tahap, streak)"))return;
   state.cumulative=0;state.highscore=0;state.unlockedStickers=[];state.player=null;state.juara=false;
+  state.stages={sains:0,english:0,matematik:0,bm:0};
+  state.daily={date:new Date().toDateString(),sessions:0,score:0,streak:0};
   state.score=0;state.combo=0;state.completed=new Set();
   state.sessionStats={attempted:0,correctFirst:0,wrongFirst:0,startTime:0};
-  save(K.cumulative,0);save(K.highscore,0);save(K.stickers,[]);save(K.player,null);save(K.juara,false);
+  state.restPromptShown=false;
+  save(K.cumulative,0);save(K.highscore,0);save(K.stickers,[]);save(K.player,null);save(K.juara,false);save(K.stages,state.stages);save(K.daily,state.daily);
   state.screen="welcome";render();
 }
 
+/* ============ INIT ============ */
+checkDailyReset();
 render();
 </script>
 </body>
